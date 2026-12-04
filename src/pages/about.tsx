@@ -78,7 +78,7 @@ function App() {
   return (
     <div className="page page-about">
       <header className="header">
-        <a href="#top" aria-label="Crestmark Ventures home" onClick={closeMenu}>
+        <a href="/" aria-label="Crestmark Ventures home" onClick={closeMenu}>
           <img className="header__logo" src={`${assets}/8cc49.svg`} alt="Crestmark Ventures" />
         </a>
         <button
@@ -93,12 +93,12 @@ function App() {
           <span />
         </button>
         <nav className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label="Primary navigation">
-          <a className="nav__active" href="#story" onClick={closeMenu}>About</a>
-          <a href="#approach" onClick={closeMenu}>What We Do</a>
-          <a href="#leadership" onClick={closeMenu}>Projects</a>
-          <a href="#opportunity" onClick={closeMenu}>Partner With Us</a>
-          <a href="#footer" onClick={closeMenu}>Contact</a>
-          <Button href="#opportunity">Submit an Opportunity</Button>
+          <a className="nav__active" href="/about" onClick={closeMenu}>About</a>
+          <a href="/what-we-do" onClick={closeMenu}>What We Do</a>
+          <a href="/projects" onClick={closeMenu}>Projects</a>
+          <a href="/partnerships" onClick={closeMenu}>Partner With Us</a>
+          <a href="/contact" onClick={closeMenu}>Contact</a>
+          <Button href="/submit-an-opportunity">Submit an Opportunity</Button>
         </nav>
       </header>
 
@@ -113,7 +113,7 @@ function App() {
               discipline to identify opportunities and create lasting value.
             </p>
             <div className="button-row">
-              <Button href="#opportunity">Submit an Opportunity</Button>
+              <Button href="/submit-an-opportunity">Submit an Opportunity</Button>
               <Button href="#leadership" variant="light">Explore Projects</Button>
             </div>
           </div>
@@ -163,7 +163,7 @@ function App() {
               ))}
             </div>
             <div className="leadership__button">
-              <Button href="#opportunity" variant="outline">Explore Projects</Button>
+              <Button href="/submit-an-opportunity" variant="outline">Explore Projects</Button>
             </div>
           </div>
         </section>
@@ -216,11 +216,11 @@ function App() {
       <footer className="footer" id="footer">
         <div className="footer__grid shell">
           <div className="footer__brand">
-            <a href="#top"><img src={`${assets}/7f617.svg`} alt="Crestmark Ventures" /></a>
+            <a href="/"><img src={`${assets}/7f617.svg`} alt="Crestmark Ventures" /></a>
             <p>Land development and real estate investment across U.S. growth markets.</p>
           </div>
-          <FooterColumn title="Company" links={[["About", "#story"], ["What We Do", "#approach"], ["Projects", "#leadership"]]} />
-          <FooterColumn title="Connect" links={[["Partner With Us", "#opportunity"], ["Contact", "mailto:info@crestmarkventures.com"], ["Submit an Opportunity", "#opportunity"]]} />
+          <FooterColumn title="Company" links={[["About", "/about"], ["What We Do", "/what-we-do"], ["Projects", "/projects"]]} />
+          <FooterColumn title="Connect" links={[["Partner With Us", "/partnerships"], ["Contact", "/contact"], ["Submit an Opportunity", "/submit-an-opportunity"]]} />
           <FooterColumn title="Legal" links={[["Legal Disclaimer", "#footer"], ["Privacy Policy", "#footer"], ["Terms of Use", "#footer"]]} />
         </div>
         <div className="footer__bottom">

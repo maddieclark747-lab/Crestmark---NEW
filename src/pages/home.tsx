@@ -82,7 +82,7 @@ export default function HomePage() {
   return (
     <div className="site-shell page-home">
       <header className="nav">
-        <a href="#top" aria-label="Crestmark Ventures home">
+        <a href="/" aria-label="Crestmark Ventures home">
           <img className="nav-logo" src={asset("c237b.svg")} alt="Crestmark Ventures" />
         </a>
         <button
@@ -96,12 +96,12 @@ export default function HomePage() {
           <span />
         </button>
         <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Primary navigation">
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#services" onClick={closeMenu}>What We Do</a>
-          <a href="#projects" onClick={closeMenu}>Projects</a>
-          <a href="#partnerships" onClick={closeMenu}>Partner With Us</a>
-          <a href="#opportunity" onClick={closeMenu}>Contact</a>
-          <a className="nav-cta" href="#opportunity" onClick={closeMenu}>
+          <a href="/about" onClick={closeMenu}>About</a>
+          <a href="/what-we-do" onClick={closeMenu}>What We Do</a>
+          <a href="/projects" onClick={closeMenu}>Projects</a>
+          <a href="/partnerships" onClick={closeMenu}>Partner With Us</a>
+          <a href="/contact" onClick={closeMenu}>Contact</a>
+          <a className="nav-cta" href="/submit-an-opportunity" onClick={closeMenu}>
             Submit an Opportunity
           </a>
         </nav>
@@ -118,8 +118,8 @@ export default function HomePage() {
               structure and execute development and investment opportunities.
             </p>
             <div className="button-row">
-              <Button href="#opportunity">Submit an Opportunity</Button>
-              <Button href="#services" secondary light>Explore What We Do</Button>
+              <Button href="/submit-an-opportunity">Submit an Opportunity</Button>
+              <Button href="/what-we-do" secondary light>Explore What We Do</Button>
             </div>
           </div>
         </section>
@@ -136,7 +136,7 @@ export default function HomePage() {
               presented separately from current Crestmark activity, with each project’s context and
               role identified.
             </p>
-            <Button href="#projects" secondary>About Crestmark</Button>
+            <Button href="/projects" secondary>About Crestmark</Button>
           </div>
           <div className="image-frame about-image">
             <img src={asset("a149d.png")} alt="Crestmark team in a business meeting" />
@@ -162,7 +162,7 @@ export default function HomePage() {
                 <div className="service-copy">
                   <h3>{service.title}</h3>
                   <p>{service.copy}</p>
-                  <a href="#opportunity">View more</a>
+                  <a href="/submit-an-opportunity">View more</a>
                 </div>
               </article>
             ))}
@@ -181,7 +181,7 @@ export default function HomePage() {
               on U.S. growth markets. Leadership experience is presented separately from current
               Crestmark activity, with each project’s context and role identified.
             </p>
-            <Button href="#services">View Projects</Button>
+            <Button href="/what-we-do">View Projects</Button>
           </div>
         </section>
 
@@ -199,7 +199,7 @@ export default function HomePage() {
               to navigate complexity and drive successful outcomes.
             </p>
           </div>
-          <Button href="#opportunity" secondary>Partner With Crestmark</Button>
+          <Button href="/submit-an-opportunity" secondary>Partner With Crestmark</Button>
         </section>
 
         <section className="opportunity" id="opportunity">

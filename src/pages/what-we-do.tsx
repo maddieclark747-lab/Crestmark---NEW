@@ -70,7 +70,7 @@ export default function WhatWeDoPage() {
   return (
     <div className="site-shell page-what-we-do">
       <header className="header">
-        <a className="brand" href="#top" aria-label="Crestmark Ventures home">
+        <a className="brand" href="/" aria-label="Crestmark Ventures home">
           <img src={`${assets}/c237b.svg`} alt="Crestmark Ventures" />
         </a>
         <button
@@ -100,7 +100,7 @@ export default function WhatWeDoPage() {
               {label}
             </a>
           ))}
-          <Button href="#opportunity">Submit an Opportunity</Button>
+          <Button href="/submit-an-opportunity">Submit an Opportunity</Button>
         </nav>
       </header>
 
@@ -115,7 +115,7 @@ export default function WhatWeDoPage() {
               </p>
             </div>
             <div className="button-row">
-              <Button href="#opportunity">Submit an Opportunity</Button>
+              <Button href="/submit-an-opportunity">Submit an Opportunity</Button>
               <Button href="#mandate" variant="light">
                 Learn About Us
               </Button>
@@ -246,7 +246,7 @@ function FooterColumn({ title, links }: { title: string; links: string[] }) {
     <div className="footer__column">
       <h3>{title}</h3>
       {links.map((link) => (
-        <a href="#top" key={link}>
+        <a href="/" key={link}>
           {link}
         </a>
       ))}

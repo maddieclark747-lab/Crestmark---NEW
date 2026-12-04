@@ -27,7 +27,7 @@ function Header() {
 
   return (
     <header className="site-header">
-      <a className="brand-link" href="#top" aria-label="Crestmark Ventures home">
+      <a className="brand-link" href="/" aria-label="Crestmark Ventures home">
         <img
           className="header-logo"
           src={`${assetPath}/c237b.svg`}
@@ -57,7 +57,7 @@ function Header() {
             {item}
           </a>
         ))}
-        <a className="nav-current" href="#contact" onClick={() => setMenuOpen(false)}>
+        <a className="nav-current" href="/contact" onClick={() => setMenuOpen(false)}>
           Contact
         </a>
         <button
@@ -91,7 +91,7 @@ function Hero() {
           <button className="pill pill-gold" type="button" onClick={scrollToContact}>
             Submit an Opportunity
           </button>
-          <a className="pill pill-outline-light" href="#what-we-do">
+          <a className="pill pill-outline-light" href="/what-we-do">
             explore what we do{" "}
           </a>
         </div>
@@ -209,7 +209,7 @@ function Footer() {
     <footer>
       <div className="footer-main">
         <div className="footer-brand">
-          <a href="#top" aria-label="Back to top">
+          <a href="/" aria-label="Back to top">
             <img
               className="footer-logo"
               src={`${assetPath}/7f617.svg`}

@@ -358,15 +358,15 @@ export default function SubmitOpportunityPage() {
           </div>
           <div>
             <h3>Company</h3>
-            <a href="#opportunity">About</a>
-            <a href="#opportunity">What We Do</a>
-            <a href="#opportunity">Projects</a>
+            <a href="/about">About</a>
+            <a href="/what-we-do">What We Do</a>
+            <a href="/projects">Projects</a>
           </div>
           <div>
             <h3>Connect</h3>
-            <a href="#form">Partner With Us</a>
-            <a href="#contact">Contact</a>
-            <a href="#form">Submit an Opportunity</a>
+            <a href="/partnerships">Partner With Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/submit-an-opportunity">Submit an Opportunity</a>
           </div>
           <div>
             <h3>Legal</h3>

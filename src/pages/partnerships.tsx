@@ -103,7 +103,7 @@ export default function PartnershipsPage() {
   return (
     <div className="site-shell page-partnerships">
       <header className="site-header">
-        <a aria-label="Crestmark Ventures home" className="brand" href="#top">
+        <a aria-label="Crestmark Ventures home" className="brand" href="/">
           <img alt="Crestmark Ventures" height="46" src={assets.logo} width="177" />
         </a>
         <button
@@ -121,7 +121,7 @@ export default function PartnershipsPage() {
           aria-label="Primary navigation"
           className={menuOpen ? "primary-nav is-open" : "primary-nav"}
         >
-          <a href="#about" onClick={() => setMenuOpen(false)}>
+          <a href="/about" onClick={() => setMenuOpen(false)}>
             About
           </a>
           <a href="#strengths" onClick={() => setMenuOpen(false)}>
@@ -130,10 +130,10 @@ export default function PartnershipsPage() {
           <a href="#look-for" onClick={() => setMenuOpen(false)}>
             Projects
           </a>
-          <a className="active" href="#partners" onClick={() => setMenuOpen(false)}>
+          <a className="active" href="/partnerships" onClick={() => setMenuOpen(false)}>
             Partner With Us
           </a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>
+          <a href="/contact" onClick={() => setMenuOpen(false)}>
             Contact
           </a>
           <button
@@ -288,7 +288,7 @@ export default function PartnershipsPage() {
       <footer className="site-footer" id="about">
         <div className="footer-grid">
           <div className="footer-intro">
-            <a aria-label="Crestmark Ventures home" href="#top">
+            <a aria-label="Crestmark Ventures home" href="/">
               <img alt="Crestmark Ventures" height="60" src={assets.footerLogo} width="230" />
             </a>
             <p>
