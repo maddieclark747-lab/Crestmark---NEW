@@ -30,6 +30,15 @@ function scopeCss(css, scope) {
       j++;
     }
     const rawSelector = css.slice(i, braceStart);
+    if (selTrimmed(rawSelector).startsWith("/*")) {
+      // Preamble containing comments: copy verbatim, braces inside comments included.
+      const commentEnd = css.indexOf("*/", i);
+      if (commentEnd !== -1 && commentEnd < braceStart) {
+        out += css.slice(i, commentEnd + 2);
+        i = commentEnd + 2;
+        continue;
+      }
+    }
     const body = css.slice(braceStart + 1, j - 1);
     const sel = rawSelector.trim();
     if (sel.startsWith("@")) {
