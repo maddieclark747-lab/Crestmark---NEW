@@ -70,7 +70,7 @@ function Button({
   );
 }
 
-function App() {
+export default function AboutPage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);

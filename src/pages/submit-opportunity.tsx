@@ -90,15 +90,17 @@ function AppButton({
   children,
   className = "",
   type = "button",
+  disabled = false,
   onClick,
 }: {
   children: React.ReactNode;
   className?: string;
   type?: "button" | "submit";
+  disabled?: boolean;
   onClick?: () => void;
 }) {
   return (
-    <button className={`pill ${className}`} onClick={onClick} type={type}>
+    <button className={`pill ${className}`} disabled={disabled} onClick={onClick} type={type}>
       {children}
     </button>
   );
