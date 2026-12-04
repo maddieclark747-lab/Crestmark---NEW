@@ -44,6 +44,20 @@ const footerColumns = [
   },
 ];
 
+const footerRoutes: Record<string, string> = {
+  "About": "/about",
+  "What We Do": "/what-we-do",
+  "Projects": "/projects",
+  "Partner With Us": "/partnerships",
+  "Contact": "/contact",
+  "Submit an Opportunity": "/submit-an-opportunity",
+  "Legal Disclaimer": "#top",
+  "Privacy Policy": "#top",
+  "Terms of Use": "#top",
+};
+
+const footerLinkRoute = (link: string) => footerRoutes[link] ?? "#top";
+
 function Button({
   children,
   href,
@@ -233,7 +247,7 @@ export default function HomePage() {
             <div className="footer-column" key={column.heading}>
               <h3>{column.heading}</h3>
               {column.links.map((link) => (
-                <a href={link.includes("Legal") || link.includes("Policy") || link.includes("Terms") ? "#top" : "#opportunity"} key={link}>
+                <a href={footerLinkRoute(link)} key={link}>
                   {link}
                 </a>
               ))}

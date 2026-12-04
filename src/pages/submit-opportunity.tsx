@@ -2,6 +2,16 @@ import "./submit-opportunity.css";
 
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
 
+import { submitForm } from "../lib/submissions";
+
+const navRoutes: Record<string, string> = {
+  "About": "/about",
+  "What We Do": "/what-we-do",
+  "Projects": "/projects",
+  "Partner With Us": "/partnerships",
+  "Contact": "/contact",
+};
+
 const navItems = ["About", "What We Do", "Projects", "Partner With Us", "Contact"];
 
 type FieldProps = {
@@ -101,7 +111,7 @@ function scrollToSection(id: string) {
 export default function SubmitOpportunityPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const fileInput = useRef<HTMLInputElement>(null);
 
   function addFiles(incoming: FileList | null) {
@@ -114,14 +124,40 @@ export default function SubmitOpportunityPage() {
     addFiles(event.dataTransfer.files);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
-    event.currentTarget.reset();
-    setFiles([]);
-    requestAnimationFrame(() =>
-      document.getElementById("submission-status")?.scrollIntoView({ behavior: "smooth", block: "center" }),
-    );
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const checkboxes = form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    setStatus("sending");
+    try {
+      await submitForm("opportunity", {
+        fullName: String(data.get("fullName") ?? ""),
+        company: String(data.get("company") ?? ""),
+        email: String(data.get("email") ?? ""),
+        phone: String(data.get("phone") ?? ""),
+        relationship: String(data.get("relationship") ?? ""),
+        opportunityType: String(data.get("opportunityType") ?? ""),
+        location: String(data.get("location") ?? ""),
+        address: String(data.get("address") ?? ""),
+        size: String(data.get("size") ?? ""),
+        propertyType: String(data.get("propertyType") ?? ""),
+        description: String(data.get("description") ?? ""),
+        status: String(data.get("status") ?? ""),
+        terms: String(data.get("terms") ?? ""),
+        attachedDocuments: files.map((file) => file.name),
+        authorized: checkboxes[0]?.checked ?? false,
+        consent: checkboxes[1]?.checked ?? false,
+      });
+      setStatus("sent");
+      form.reset();
+      setFiles([]);
+      requestAnimationFrame(() =>
+        document.getElementById("submission-status")?.scrollIntoView({ behavior: "smooth", block: "center" }),
+      );
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -132,19 +168,17 @@ export default function SubmitOpportunityPage() {
         </button>
         <nav aria-label="Main navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>
           {navItems.map((item) => (
-            <button
+            <a
+              href={navRoutes[item] ?? "/"}
               key={item}
-              onClick={() => {
-                setMenuOpen(false);
-                scrollToSection(item === "Contact" ? "contact" : "opportunity");
-              }}
+              onClick={() => setMenuOpen(false)}
             >
               {item}
-            </button>
+            </a>
           ))}
-          <AppButton className="nav-cta" onClick={() => scrollToSection("form")}>
+          <a className="pill nav-cta" href="/submit-an-opportunity" onClick={() => setMenuOpen(false)}>
             Submit an Opportunity
-          </AppButton>
+          </a>
         </nav>
         <button
           aria-expanded={menuOpen}
@@ -176,9 +210,9 @@ export default function SubmitOpportunityPage() {
             </div>
             <div className="hero-actions">
               <AppButton onClick={() => scrollToSection("contact")}>Contact Crestmark</AppButton>
-              <AppButton className="pill-outline" onClick={() => scrollToSection("form")}>
+              <a className="pill pill-outline" href="/partnerships">
                 Partner With Us
-              </AppButton>
+              </a>
             </div>
           </div>
         </section>
@@ -300,9 +334,16 @@ export default function SubmitOpportunityPage() {
                     in accordance with its Privacy Policy.
                   </span>
                 </label>
-                <AppButton type="submit">Submit Opportunity</AppButton>
-                <p aria-live="polite" className={submitted ? "submission-status visible" : "submission-status"} id="submission-status">
-                  Thank you. Your opportunity has been prepared for review.
+                <AppButton disabled={status === "sending"} type="submit">
+                  {status === "sending" ? "Submitting…" : "Submit Opportunity"}
+                </AppButton>
+                <p
+                  aria-live="polite"
+                  className={status === "sent" || status === "error" ? "submission-status visible" : "submission-status"}
+                  id="submission-status"
+                >
+                  {status === "sent" && "Thank you. Your opportunity has been received and prepared for review."}
+                  {status === "error" && "Something went wrong submitting your opportunity. Please try again or contact us directly."}
                 </p>
               </fieldset>
             </form>

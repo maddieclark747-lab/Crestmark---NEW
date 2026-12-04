@@ -2,9 +2,26 @@ import "./contact.css";
 
 import { FormEvent, useState } from "react";
 
+import { submitForm } from "../lib/submissions";
+
 const assetPath = "/assets/contact";
 
-const navItems = ["About", "What We Do", "Projects", "Partner With Us"];
+const navItems: [string, string][] = [
+  ["About", "/about"],
+  ["What We Do", "/what-we-do"],
+  ["Projects", "/projects"],
+  ["Partner With Us", "/partnerships"],
+];
+
+const footerRoute = (link: string) =>
+  ({
+    "About": "/about",
+    "What We Do": "/what-we-do",
+    "Projects": "/projects",
+    "Partner With Us": "/partnerships",
+    "Contact": "/contact",
+    "Submit an Opportunity": "/submit-an-opportunity",
+  })[link] ?? "#top";
 
 const footerColumns = [
   { title: "Company", links: ["About", "What We Do", "Projects"] },
@@ -48,10 +65,10 @@ function Header() {
         <span />
       </button>
       <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
-        {navItems.map((item) => (
+        {navItems.map(([item, href]) => (
           <a
             key={item}
-            href={`#${item.toLowerCase().replaceAll(" ", "-")}`}
+            href={href}
             onClick={() => setMenuOpen(false)}
           >
             {item}
@@ -60,16 +77,9 @@ function Header() {
         <a className="nav-current" href="/contact" onClick={() => setMenuOpen(false)}>
           Contact
         </a>
-        <button
-          className="pill pill-gold nav-cta"
-          type="button"
-          onClick={() => {
-            setMenuOpen(false);
-            scrollToContact();
-          }}
-        >
+        <a className="nav-cta pill pill-gold" href="/submit-an-opportunity" onClick={() => setMenuOpen(false)}>
           Submit an Opportunity
-        </button>
+        </a>
       </nav>
     </header>
   );
@@ -88,7 +98,7 @@ function Hero() {
           </p>
         </div>
         <div className="hero-actions">
-          <button className="pill pill-gold" type="button" onClick={scrollToContact}>
+          <button className="pill pill-gold" type="button" onClick={() => (window.location.href = "/submit-an-opportunity")}>
             Submit an Opportunity
           </button>
           <a className="pill pill-outline-light" href="/what-we-do">
@@ -101,17 +111,31 @@ function Hero() {
 }
 
 function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
-    setSubmitted(true);
-    form.reset();
+    const data = new FormData(form);
+    setStatus("sending");
+    try {
+      await submitForm("contact", {
+        name: String(data.get("name") ?? ""),
+        organization: String(data.get("organization") ?? ""),
+        email: String(data.get("email") ?? ""),
+        phone: String(data.get("phone") ?? ""),
+        subject: String(data.get("subject") ?? ""),
+        message: String(data.get("message") ?? ""),
+      });
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -157,12 +181,17 @@ function ContactForm() {
         </span>
       </label>
       <div className="form-action">
-        <button className="pill pill-gold" type="submit">
-          Send Message
+        <button className="pill pill-gold" disabled={status === "sending"} type="submit">
+          {status === "sending" ? "Sending…" : "Send Message"}
         </button>
-        {submitted && (
+        {status === "sent" && (
           <p className="success-message" role="status">
             Thank you. Your message has been received.
+          </p>
+        )}
+        {status === "error" && (
+          <p className="success-message" role="status">
+            Something went wrong sending your message. Please try again or email us directly.
           </p>
         )}
       </div>
@@ -195,7 +224,7 @@ function ContactSection() {
           Property, development and investment opportunities may be submitted through our dedicated
           opportunity page.
         </p>
-        <button className="pill pill-outline-dark" type="button" onClick={scrollToContact}>
+        <button className="pill pill-outline-dark" type="button" onClick={() => (window.location.href = "/submit-an-opportunity")}>
           Submit an Opportunity
         </button>
       </div>
@@ -229,7 +258,7 @@ function Footer() {
             <h3>{column.title}</h3>
             <div>
               {column.links.map((link) => (
-                <a key={link} href={link === "Contact" ? "#contact" : "#top"}>
+                <a key={link} href={footerRoute(link)}>
                   {link}
                 </a>
               ))}

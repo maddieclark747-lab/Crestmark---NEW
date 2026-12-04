@@ -242,11 +242,19 @@ export default function WhatWeDoPage() {
 }
 
 function FooterColumn({ title, links }: { title: string; links: string[] }) {
+  const footerRoutes: Record<string, string> = {
+    "About": "/about",
+    "What We Do": "/what-we-do",
+    "Projects": "/projects",
+    "Partner With Us": "/partnerships",
+    "Contact": "/contact",
+    "Submit an Opportunity": "/submit-an-opportunity",
+  };
   return (
     <div className="footer__column">
       <h3>{title}</h3>
       {links.map((link) => (
-        <a href="/" key={link}>
+        <a href={footerRoutes[link] ?? "#top"} key={link}>
           {link}
         </a>
       ))}
