@@ -1,5 +1,5 @@
 /* about — scoped from Figma export, do not merge with other pages */
-@layer base  .page-about {
+@layer base { .page-about {
     color: #1f2429;
     background: #fff;
     font-family: "Inter:Regular", Arial, sans-serif;

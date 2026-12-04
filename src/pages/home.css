@@ -1,5 +1,5 @@
 /* home — scoped from Figma export, do not merge with other pages */
-@layer base  .page-home {
+@layer base { .page-home {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

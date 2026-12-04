@@ -6,7 +6,7 @@
   font-synthesis: none;
 }
 
-@layer base  .page-partnerships, .page-partnerships * {
+@layer base { .page-partnerships, .page-partnerships * {
     scroll-behavior: smooth;
   } .page-partnerships {
     -webkit-font-smoothing: antialiased;

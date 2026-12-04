@@ -6,7 +6,7 @@
   font-synthesis: none;
 }
 
-@layer base  .page-submit-opportunity {
+@layer base { .page-submit-opportunity {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

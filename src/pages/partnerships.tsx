@@ -1,6 +1,6 @@
 import "./partnerships.css";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const assets = {
   hero: "/assets/partnerships/c295f.png",
@@ -85,21 +85,6 @@ function ActionButton({
 
 export default function PartnershipsPage() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    document.body.style.overflow = dialogOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [dialogOpen]);
-
-  const scrollTo = (id: string) => {
-    setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <div className="site-shell page-partnerships">
       <header className="site-header">
@@ -124,10 +109,10 @@ export default function PartnershipsPage() {
           <a href="/about" onClick={() => setMenuOpen(false)}>
             About
           </a>
-          <a href="#strengths" onClick={() => setMenuOpen(false)}>
+          <a href="/what-we-do" onClick={() => setMenuOpen(false)}>
             What We Do
           </a>
-          <a href="#look-for" onClick={() => setMenuOpen(false)}>
+          <a href="/projects" onClick={() => setMenuOpen(false)}>
             Projects
           </a>
           <a className="active" href="/partnerships" onClick={() => setMenuOpen(false)}>
@@ -136,16 +121,13 @@ export default function PartnershipsPage() {
           <a href="/contact" onClick={() => setMenuOpen(false)}>
             Contact
           </a>
-          <button
+          <a
             className="nav-cta"
-            onClick={() => {
-              setMenuOpen(false);
-              setDialogOpen(true);
-            }}
-            type="button"
+            href="/submit-an-opportunity"
+            onClick={() => setMenuOpen(false)}
           >
             Submit an Opportunity
-          </button>
+          </a>
         </nav>
       </header>
 
@@ -170,8 +152,10 @@ export default function PartnershipsPage() {
               </p>
             </div>
             <div className="button-row">
-              <ActionButton onClick={() => setDialogOpen(true)}>Submit an Opportunity</ActionButton>
-              <ActionButton secondary onClick={() => scrollTo("contact")}>
+              <ActionButton onClick={() => (window.location.href = "/submit-an-opportunity")}>
+                Submit an Opportunity
+              </ActionButton>
+              <ActionButton secondary onClick={() => (window.location.href = "/contact")}>
                 Contact Crestmark
               </ActionButton>
             </div>
@@ -273,7 +257,9 @@ export default function PartnershipsPage() {
               </p>
             </div>
             <div className="button-row">
-              <ActionButton onClick={() => setDialogOpen(true)}>Submit an Opportunity</ActionButton>
+              <ActionButton onClick={() => (window.location.href = "/submit-an-opportunity")}>
+                Submit an Opportunity
+              </ActionButton>
               <ActionButton
                 secondary
                 onClick={() => (window.location.href = "mailto:info@crestmarkventures.com")}
@@ -301,90 +287,30 @@ export default function PartnershipsPage() {
             <div className="footer-group" key={group.title}>
               <h3>{group.title}</h3>
               <div>
-                {group.links.map((link) => (
-                  <a
-                    href={link === "Submit an Opportunity" ? "#contact" : "#top"}
-                    key={link}
-                    onClick={(event) => {
-                      if (link === "Submit an Opportunity") {
-                        event.preventDefault();
-                        setDialogOpen(true);
-                      }
-                    }}
-                  >
-                    {link}
-                  </a>
-                ))}
+                {group.links.map((link) => {
+                  const route =
+                    link === "About" ? "/about"
+                    : link === "What We Do" ? "/what-we-do"
+                    : link === "Projects" ? "/projects"
+                    : link === "Partner With Us" ? "/partnerships"
+                    : link === "Contact" ? "/contact"
+                    : link === "Submit an Opportunity" ? "/submit-an-opportunity"
+                    : null;
+                  return (
+                    <a
+                      href={route ?? "#top"}
+                      key={link}
+                    >
+                      {link}
+                    </a>
+                  );
+                })}
               </div>
             </div>
           ))}
         </div>
         <div className="copyright">© 2026 Crestmark Ventures. All rights reserved.</div>
       </footer>
-
-      {dialogOpen && (
-        <div
-          aria-labelledby="dialog-title"
-          aria-modal="true"
-          className="dialog-backdrop"
-          role="dialog"
-          onMouseDown={(event) => {
-            if (event.currentTarget === event.target) setDialogOpen(false);
-          }}
-        >
-          <div className="dialog">
-            <button
-              aria-label="Close form"
-              className="dialog-close"
-              onClick={() => setDialogOpen(false)}
-              type="button"
-            >
-              ×
-            </button>
-            {submitted ? (
-              <div className="success-message">
-                <span>Thank you</span>
-                <h2 id="dialog-title">Your opportunity has been received.</h2>
-                <p>Our team will review the details and provide a timely initial response.</p>
-                <ActionButton
-                  onClick={() => {
-                    setSubmitted(false);
-                    setDialogOpen(false);
-                  }}
-                >
-                  Close
-                </ActionButton>
-              </div>
-            ) : (
-              <>
-                <span className="eyebrow">Partner With Crestmark</span>
-                <h2 id="dialog-title">Submit an Opportunity</h2>
-                <p>Share the essential details and we’ll be in touch.</p>
-                <form
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    setSubmitted(true);
-                  }}
-                >
-                  <label>
-                    Name
-                    <input name="name" required type="text" />
-                  </label>
-                  <label>
-                    Email
-                    <input name="email" required type="email" />
-                  </label>
-                  <label>
-                    Opportunity details
-                    <textarea name="details" required rows={4} />
-                  </label>
-                  <ActionButton>Send Opportunity</ActionButton>
-                </form>
-              </>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

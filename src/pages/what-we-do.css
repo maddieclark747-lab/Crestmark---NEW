@@ -6,7 +6,7 @@
   scroll-behavior: smooth;
 }
 
-@layer base  .page-what-we-do, .page-what-we-do * {
+@layer base { .page-what-we-do, .page-what-we-do * {
     border-color: #eceef0;
   } .page-what-we-do {
     -webkit-font-smoothing: antialiased;
