@@ -308,7 +308,7 @@
   padding-block: 20px;
 }
 
-@media (max-width: 1180px)  .page-about .header {
+@media (max-width: 1180px) { .page-about .header {
     padding-inline: 32px;
   } .page-about .nav {
     gap: 16px;
@@ -326,7 +326,7 @@
   }
 }
 
-@media (max-width: 900px)  .page-about .shell {
+@media (max-width: 900px) { .page-about .shell {
     width: min(100% - 48px, 760px);
   } .page-about .header {
     position: sticky;
@@ -389,7 +389,7 @@
   }
 }
 
-@media (max-width: 640px)  .page-about .shell {
+@media (max-width: 640px) { .page-about .shell {
     width: min(100% - 32px, 520px);
   } .page-about .header__logo {
     width: 146px;

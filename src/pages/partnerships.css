@@ -401,7 +401,7 @@
   margin-top: 28px;
 }
 
-@media (max-width: 1120px)  .page-partnerships .site-header {
+@media (max-width: 1120px) { .page-partnerships .site-header {
     padding-inline: 28px;
   } .page-partnerships .menu-toggle {
     z-index: 2;
@@ -451,7 +451,7 @@
   }
 }
 
-@media (max-width: 760px)  .page-partnerships .site-header {
+@media (max-width: 760px) { .page-partnerships .site-header {
     height: 68px;
     padding: 11px 20px;
   } .page-partnerships .primary-nav {
@@ -526,7 +526,7 @@
   }
 }
 
-@media (max-width: 440px)  .page-partnerships .brand, .page-partnerships .brand img {
+@media (max-width: 440px) { .page-partnerships .brand, .page-partnerships .brand img {
     width: 154px;
     height: 40px;
   } .page-partnerships .hero h1 {

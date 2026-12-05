@@ -23,9 +23,9 @@ function scopeCss(css: string, scope: string): string {
     const sel = rawSelector.trim();
     if (sel.startsWith("@")) {
       if (/^@(media|supports|layer|container|scope)\b/.test(sel)) {
-        out += rawSelector + scopeCss(body, scope) + "}";
+        out += rawSelector + "{" + scopeCss(body, scope) + "}";
       } else {
-        out += rawSelector + body + "}";
+        out += rawSelector + "{" + body + "}";
       }
     } else {
       const scoped = sel

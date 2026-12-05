@@ -30,7 +30,8 @@ function scopeCss(css, scope) {
       j++;
     }
     const rawSelector = css.slice(i, braceStart);
-    if (selTrimmed(rawSelector).startsWith("/*")) {
+    const sel = rawSelector.trim();
+    if (sel.startsWith("/*")) {
       // Preamble containing comments: copy verbatim, braces inside comments included.
       const commentEnd = css.indexOf("*/", i);
       if (commentEnd !== -1 && commentEnd < braceStart) {
@@ -40,12 +41,11 @@ function scopeCss(css, scope) {
       }
     }
     const body = css.slice(braceStart + 1, j - 1);
-    const sel = rawSelector.trim();
     if (sel.startsWith("@")) {
       if (/^@(media|supports|layer|container|scope)\b/.test(sel)) {
-        out += rawSelector + scopeCss(body, scope) + "}";
+        out += rawSelector + "{" + scopeCss(body, scope) + "}";
       } else {
-        out += rawSelector + body + "}";
+        out += rawSelector + "{" + body + "}";
       }
     } else {
       const scoped = sel
@@ -80,6 +80,8 @@ for (const page of pages) {
   css = stripFontFaces(css);
   css = scopeCss(css, "." + page.cls);
   fs.writeFileSync(`src/pages/${page.slug}.css`, `/* ${page.slug} — scoped from Figma export, do not merge with other pages */\n` + css.trim() + "\n");
+
+  if (process.argv.includes("--css-only")) continue;
 
   let tsx = fs.readFileSync(path.join(page.src, "src/App.tsx"), "utf8");
   tsx = tsx.replaceAll("`/assets/${", "`/assets/" + page.slug + "/${");

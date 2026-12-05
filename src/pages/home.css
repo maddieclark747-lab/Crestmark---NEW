@@ -345,7 +345,7 @@
   line-height: 16px;
 }
 
-@media (max-width: 1100px)  .page-home .nav-links {
+@media (max-width: 1100px) { .page-home .nav-links {
     width: auto;
   } .page-home .nav-links > a:not(.nav-cta) {
     display: none;
@@ -360,7 +360,7 @@
   }
 }
 
-@media (max-width: 760px)  .page-home .nav {
+@media (max-width: 760px) { .page-home .nav {
     height: 70px;
     padding: 12px 20px;
   } .page-home .nav-logo {
@@ -471,7 +471,7 @@
   }
 }
 
-@media (max-width: 430px)  .page-home .hero h1 {
+@media (max-width: 430px) { .page-home .hero h1 {
     font-size: 36px;
     line-height: 39px;
   } .page-home .hero .button-row, .page-home .opportunity .button-row {

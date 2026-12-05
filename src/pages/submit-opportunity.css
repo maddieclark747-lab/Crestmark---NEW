@@ -434,7 +434,7 @@
   line-height: 16px;
 }
 
-@media (max-width: 1100px)  .page-submit-opportunity .nav-bar {
+@media (max-width: 1100px) { .page-submit-opportunity .nav-bar {
     padding: 0 24px;
   } .page-submit-opportunity .main-nav {
     width: auto;
@@ -453,7 +453,7 @@
   }
 }
 
-@media (max-width: 820px)  .page-submit-opportunity .nav-bar {
+@media (max-width: 820px) { .page-submit-opportunity .nav-bar {
     height: 68px;
   } .page-submit-opportunity .nav-logo {
     width: 150px;
@@ -508,7 +508,7 @@
   }
 }
 
-@media (max-width: 560px)  .page-submit-opportunity .nav-bar {
+@media (max-width: 560px) { .page-submit-opportunity .nav-bar {
     padding: 0 16px;
   } .page-submit-opportunity .hero {
     height: 620px;
