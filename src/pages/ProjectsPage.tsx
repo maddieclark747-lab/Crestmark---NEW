@@ -10,6 +10,8 @@ type Project = {
   location: string;
   title: string;
   description: string;
+  details: string;
+  role: string;
   scale: string;
   status: string;
   image: string;
@@ -20,6 +22,9 @@ const projects: Project[] = [
     location: "Milton, Greater Toronto Area",
     title: "Urban Residential Community",
     description: "Condominium and townhouse community",
+    details:
+      "Master-planned residential community with more than 650 condominium units across three high-rise towers, plus townhomes. Arik originated the opportunity and led acquisition, planning, capitalization and development strategy. His role also included directing sales, marketing and project launch. The project is advancing through phased construction.",
+    role: "Lead Sponsor, Co-Owner and Development Principal",
     scale: "650+ condo units across 3 high-rise towers, plus townhomes",
     status: "Under construction",
     image: "/assets/project-community.png",
@@ -28,6 +33,9 @@ const projects: Project[] = [
     location: "Georgetown, Greater Toronto Area",
     title: "Transit-Oriented Residential Development",
     description: "High-density residential and mixed-use development",
+    details:
+      "Proposed transit-oriented, mixed-use community near the Georgetown GO Station, with approximately 1,420 residential units across seven buildings on about seven acres. As lead sponsor and co-owner, Arik leads the project vision, development strategy and planning and entitlement process, including coordination of the consultant team. The approval process addresses density, building heights, transportation, municipal servicing and phasing.",
+    role: "Lead Sponsor, Co-Owner and Development Principal",
     scale: "Approximately 1,420 residential units across seven buildings",
     status: "Planning and entitlement process underway",
     image: "/assets/project-townhomes.png",
@@ -36,6 +44,9 @@ const projects: Project[] = [
     location: "Halton Hills, Greater Toronto Area",
     title: "Strategic Development Site",
     description: "Strategic employment and commercial development",
+    details:
+      "Approximately 47-acre employment and commercial site near Highway 401, with more than 1,000 feet of frontage and municipal services. Acquired as a large-scale land investment, the property is being positioned for employment and commercial uses, including industrial, warehouse and logistics uses. Advancement has included environmental investigation, technical studies and coordination with government and regulatory authorities.",
+    role: "Lead Sponsor, Co-Owner and Development Principal",
     scale: "Approximately 47 acres with more than 1,000 feet of frontage",
     status: "Currently being marketed",
     image: "/assets/project-strategic.png",
@@ -44,6 +55,9 @@ const projects: Project[] = [
     location: "Phoenix, Arizona",
     title: "Urban Build-to-Rent Community",
     description: "Class A Build-to-Rent",
+    details:
+      "A 56-unit Class A build-to-rent infill community in North Central Phoenix, developed on vacant land near light rail, employment areas and major transportation routes. The gated community offers contemporary rental homes of approximately 1,840 square feet, each with an attached two-car garage. Ronny oversaw acquisition, design, capitalization, construction, leasing and disposition.",
+    role: "Co-Sponsor and Capital Structuring Principal",
     scale: "56 rental homes",
     status: "Sold",
     image: "/assets/project-urban.png",
@@ -52,6 +66,9 @@ const projects: Project[] = [
     location: "Scottsdale, Arizona",
     title: "Build-to-Rent Townhome Community",
     description: "Class A Build-to-Rent",
+    details:
+      "A 16-unit Class A build-to-rent townhome community in Downtown Scottsdale, created from an existing church site. The homes feature private garages and three floor plans. The community was fully leased and sold to a family office for long-term ownership. Ronny oversaw acquisition, design coordination, capitalization, marketing, lease-up and disposition.",
+    role: "Co-Sponsor and Capital Structuring Principal",
     scale: "16 townhome units",
     status: "Sold",
     image: "/assets/project-transit.png",
@@ -60,6 +77,9 @@ const projects: Project[] = [
     location: "Davenport, Greater Orlando Area",
     title: "Ground-Up-Self-Storage Development",
     description: "Climate-controlled self-storage facility",
+    details:
+      "A 875-unit climate-controlled self-storage facility developed as part of a larger mixed-use site that also includes a 370-unit multifamily community and approximately 100 homes. Construction was completed in September 2025. Ronny’s role included ownership strategy, capitalization, development and construction oversight, market engagement and disposition strategy.",
+    role: "Co-Sponsor and Investment Principal",
     scale: "875 units",
     status: "Currently marketed for sale",
     image: "/assets/project-self-storage.png",
@@ -87,13 +107,10 @@ function Button({
   );
 }
 
-function ProjectCard({
-  project,
-  onOpen,
-}: {
-  project: Project;
-  onOpen: () => void;
-}) {
+function ProjectCard({ project }: { project: Project }) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const detailsId = `project-details-${project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
   return (
     <article className="project-card">
       <p className="location">{project.location}</p>
@@ -115,25 +132,32 @@ function ProjectCard({
           <span>Status</span>
           <p className="status">{project.status}</p>
         </div>
-        <button className="detail-link" onClick={onOpen} type="button">
-          View project details
+        <button
+          aria-controls={detailsId}
+          aria-expanded={isExpanded}
+          className={`detail-link ${isExpanded ? "is-expanded" : ""}`}
+          onClick={() => setIsExpanded((expanded) => !expanded)}
+          type="button"
+        >
+          {isExpanded ? "Show less" : "View project details"}
           <img src="/assets/0da08.svg" alt="" />
         </button>
+        <div
+          aria-hidden={!isExpanded}
+          className={`project-details ${isExpanded ? "is-expanded" : ""}`}
+          id={detailsId}
+        >
+          <div className="project-details-inner">
+            <p>{project.details}</p>
+            <p className="project-role">Role: {project.role}</p>
+          </div>
+        </div>
       </div>
     </article>
   );
 }
 
 export default function ProjectsPage() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  useEffect(() => {
-    document.body.style.overflow = selectedProject ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [selectedProject]);
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -192,11 +216,7 @@ export default function ProjectsPage() {
           </div>
           <div className="project-grid">
             {projects.map((project) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                onOpen={() => setSelectedProject(project)}
-              />
+              <ProjectCard key={project.title} project={project} />
             ))}
           </div>
         </section>
@@ -256,36 +276,6 @@ export default function ProjectsPage() {
         <div className="copyright">© 2026 Crestmark Ventures. All rights reserved.</div>
       </footer>
 
-      {selectedProject && (
-        <div
-          className="dialog-backdrop"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setSelectedProject(null);
-          }}
-        >
-          <div className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-            <button
-              className="dialog-close"
-              onClick={() => setSelectedProject(null)}
-              aria-label="Close project details"
-              type="button"
-            >
-              ×
-            </button>
-            <img src={selectedProject.image} alt="" />
-            <div>
-              <p className="location">{selectedProject.location}</p>
-              <h2 id="dialog-title">{selectedProject.title}</h2>
-              <p>{selectedProject.description}</p>
-              <div className="dialog-facts">
-                <p><span>Scale</span>{selectedProject.scale}</p>
-                <p><span>Status</span>{selectedProject.status}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
