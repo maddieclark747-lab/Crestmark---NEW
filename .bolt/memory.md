@@ -18,8 +18,8 @@
 - Fonts: DM Sans, Inter, Lato — mixed CDN (Figma) and one local font file; plan is local file globally.
 - Heroes use dark overlays + cover cropping with background-image pattern; preserve overlays when swapping image paths.
 - Shared header/footer design language: white header bar, uppercase Lato nav links with gold active state (per current page), gold "Submit an opportunity" pill button, dark navy footer with gold column headings and copyright bar including Legal Disclaimer / Privacy Policy / Terms of Use items.
-- **Navigation is now one shared `SiteHeader` component** used by all seven pages (master = approved Projects page header): white bar, 177×46 logo, full nav links always visible — **no hamburger menu at any width** (links tighten spacing/font-size on smaller screens, wrap on narrow phones). Active state derived from router; logo links home. Three different logo files existed; standardized on the Projects header logo.
-- Projects page: full-height hero, centered intro, 3-column project card grid (2/1 responsive) with detail modal, dark navy opportunity CTA section.
+- **Navigation is one shared `SiteHeader` component** used by all seven pages (master = approved Projects page header): white bar, 177×46 logo, full nav links always visible — **no hamburger menu at any width** (links tighten spacing/font-size on smaller screens, wrap on narrow phones). Active state derived from router; logo links home. Standardized on the Projects header logo.
+- **Projects page:** user says current project cards no longer match their original design and wants the original card design restored (layout, proportions, image sizing, typography, spacing, borders, colors, hover effects), keeping images/titles/descriptions intact, responsive, links working. Current card styling is a later custom rebuild (3-column grid, 2/1 responsive, detail modal); the original card design is NOT available locally (not in Figma exports) — restoration is blocked awaiting the user's source (repo link, screenshot, or files). Do not invent a replacement. Hero, intro, and navy opportunity CTA section on Projects page are not to be redesigned.
 
 ## Decisions, constraints & rationale
 
@@ -28,16 +28,17 @@
 - Per-page asset folders (`/assets/home/…` etc.) resolve image name collisions; originals untouched.
 - Export nav anchor links rewritten to real routes; each page keeps its own footer design (headers are now shared).
 - **Image recovery:** originally 26 of 29 unique PNGs were LFS stubs. All hero images restored via user uploads, JSX paths unchanged; ask before placing if a slot can't be confidently identified.
-- Locked pages (do not modify): Home, About, What We Do, Partnerships. Projects page was cleared for modification and restyled; user may request tweaks after review.
-- **Header standardization (done):** replaced seven separate header implementations (differing markup, class names, hamburger menus, logo behaviours) with the single shared `SiteHeader`; per-page header markup/menu state removed. Old per-page header CSS remains but unused. Verified per-page and builds cleanly.
-- **Link audit (done):** full nav/CTA/footer/internal-link audit across all seven pages; all nav links fixed to real routes, footer legal links re-pointed, `#confidentiality` anchor added on Submit an Opportunity. Verified: logos → home, all CTAs, tel:/mailto: links, project modal, no dead links, catch-all route.
+- Locked pages (do not modify): Home, About, What We Do, Partnerships. Projects page cleared for modification, but only within user-approved scopes.
+- Header standardization (done): replaced seven separate header implementations with the single shared `SiteHeader`; per-page header markup/menu state removed; old per-page header CSS unused; verified, builds cleanly. **Do not modify header.**
+- Link audit (done): all nav/CTA/footer/internal links fixed across all seven pages; `#confidentiality` anchor added on Submit an Opportunity; verified no dead links, catch-all route works.
 - Forms (Contact, Opportunity) client-only "thank you" states; Supabase persistence offered — pending user confirmation.
 - No social media links exist anywhere on the site (flagged to user).
 
 ## Open questions & assumptions
 
-- Legal Disclaimer / Privacy Policy / Terms of Use appear in every footer but no legal pages exist; currently scroll to top/footer or Confidentiality section. Dedicated pages offered — awaiting decision.
+- **Project card restoration (blocked):** original card design source not found locally; asked user for GitHub repo link, screenshot, or original card files. No card changes made.
+- Legal Disclaimer / Privacy Policy / Terms of Use appear in every footer but no legal pages exist; dedicated pages offered — awaiting decision.
 - Social media links absent; user may supply profiles to add to footers.
 - Awaiting user confirmation: Supabase persistence for form submissions; possible dedicated legal routes.
 - Remaining stubbed images (Submit an Opportunity non-hero slots, if any) still need user uploads.
-- User hasn't yet reviewed the new shared header; may request visual tweaks (e.g. rethinking logo file choice or link order).
+- User hasn't yet reviewed the new shared header; may request visual tweaks.
