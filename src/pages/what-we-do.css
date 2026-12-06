@@ -73,7 +73,7 @@
   padding: 0 56px;
   background:
     linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 60%)),
-    url("/assets/what-we-do/3d234.png") center 44% / cover no-repeat;
+    url("/images/Hero.png") center 44% / cover no-repeat;
 } .page-what-we-do .hero__content {
   display: flex;
   max-width: 595px;

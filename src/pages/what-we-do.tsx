@@ -3,21 +3,22 @@ import "./what-we-do.css";
 import { useState } from "react";
 
 const assets = "/assets/what-we-do";
+const uploadedImages = "/images";
 
 const mandateItems = [
   {
     title: "Residential Land Development",
-    image: `${assets}/3c683.png`,
+    image: `${uploadedImages}/image_63.png`,
     copy: "We identify and advance residential land based on housing demand, approvals, servicing, access, feasibility and builder interest. Our work may include planning, rezoning, entitlement, master planning and infrastructure coordination with experienced local professionals. Depending on the opportunity, we may sell approved land, deliver finished lots or hold the property for further development.",
   },
   {
     title: "Industrial Land Development",
-    image: `${assets}/745f0.png`,
+    image: `${uploadedImages}/image_62.png`,
     copy: "We acquire, entitle and position industrial land for sale to experienced developers, businesses or end users. We evaluate land use, access, utilities, environmental conditions, site configuration, infrastructure capacity and proximity to labor, logistics and economic activity. Working with local professionals and public authorities, we establish a clear development framework and strengthen marketability. Selected projects may include infrastructure coordination, site preparation or later-stage participation.",
   },
   {
     title: "Hospitality",
-    image: `${assets}/b328b.png`,
+    image: `${uploadedImages}/image_52.png`,
     copy: "We selectively pursue existing hospitality assets where location, demand, property condition and operating strategy support a compelling investment. Potential strategies include renovation, repositioning, rebranding, adaptive reuse or operational improvements. We evaluate both the real estate and operating business, including competitive position, demand drivers, capital requirements and the strength of the proposed concept, and work with experienced operators where appropriate.",
   },
 ];
@@ -25,17 +26,17 @@ const mandateItems = [
 const multifamilyItems = [
   {
     title: "Build-to-Rent",
-    image: `${assets}/d1a60.png`,
+    image: `${uploadedImages}/AdobeStock_104819289_1.png`,
     copy: "We pursue purpose-built rental communities, including apartments, single-family homes, townhomes and mixed formats. Opportunities may range from land and early planning to entitled or under-development communities. Depending on the project, our role may span land advancement, development, capitalization and construction oversight. Completed communities may be held for long-term ownership or sold, based on market conditions and investment objectives.",
   },
   {
     title: "Multifamily Value-Add",
-    image: `${assets}/5c423.png`,
+    image: `${uploadedImages}/image_14.png`,
     copy: "We seek to improve performance through coordinated operating changes, renovations, revenue management, amenities, repositioning or capital-structure improvements. We assess which changes can strengthen the property’s competitive position and financial performance, then coordinate execution and determine whether to retain or sell the asset after stabilization.",
   },
   {
     title: "Multifamily Acquisitions",
-    image: `${assets}/bcd8c.png`,
+    image: `${uploadedImages}/image_41.png`,
     copy: "We evaluate stabilized or underperforming properties where durable fundamentals, market position and property-specific characteristics support an investment case. Some assets may offer dependable income; others may benefit from focused oversight or targeted improvements. The holding period and exit depend on the business plan and investment objectives.",
   },
 ];
@@ -179,7 +180,7 @@ export default function WhatWeDoPage() {
         </section>
 
         <section className="opportunity section-wrap" id="opportunity">
-          <img src={`${assets}/cb039.png`} alt="" />
+          <img src={`${uploadedImages}/image_59.png`} alt="" />
           <div className="opportunity__copy">
             <div>
               <h2>Have an Opportunity We Should Review?</h2>
