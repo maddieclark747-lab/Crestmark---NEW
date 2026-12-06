@@ -666,6 +666,7 @@
 
   .page-projects .opportunity > img {
     height: 420px;
+    order: 2;
   }
 
   .page-projects .opportunity-copy {
@@ -784,7 +785,6 @@
   }
 
   .page-projects .opportunity-wrap {
-    width: 100%;
     padding-bottom: 64px;
   }
 

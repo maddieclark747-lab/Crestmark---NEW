@@ -504,13 +504,13 @@
     height: auto;
     aspect-ratio: 1.5;
   } .page-partnerships .opportunity {
-    width: 100%;
     margin-bottom: 72px;
     grid-template-columns: 1fr;
     gap: 0;
   } .page-partnerships .opportunity > img {
     height: auto;
     aspect-ratio: 1.28;
+    order: 2;
   } .page-partnerships .opportunity__copy {
     padding: 48px 24px;
   } .page-partnerships .footer-grid {

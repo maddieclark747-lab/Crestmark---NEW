@@ -381,6 +381,7 @@
     gap: 0;
   } .page-about .opportunity > img {
     height: 420px;
+    order: 2;
   } .page-about .opportunity__content {
     padding: 48px;
   } .page-about .footer__grid {
@@ -441,7 +442,6 @@
     max-width: 380px;
     margin-inline: auto;
   } .page-about .opportunity {
-    width: 100%;
     margin-bottom: 80px;
   } .page-about .opportunity > img {
     height: 320px;

@@ -404,6 +404,7 @@
     grid-template-columns: 1fr;
   } .page-what-we-do .opportunity > img {
     height: 420px;
+    order: 2;
   } .page-what-we-do .opportunity__copy {
     padding: 56px 40px;
   } .page-what-we-do .footer__grid {
@@ -443,8 +444,6 @@
     padding: 20px;
   } .page-what-we-do .mandate-row img {
     height: 220px;
-  } .page-what-we-do .opportunity {
-    width: 100%;
   } .page-what-we-do .opportunity > img {
     height: 330px;
   } .page-what-we-do .opportunity__copy {
