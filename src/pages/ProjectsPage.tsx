@@ -286,9 +286,9 @@ export default function ProjectsPage() {
           </div>
           <div>
             <h3>Legal</h3>
-            <a href="#legal">Legal Disclaimer</a>
-            <a href="#privacy">Privacy Policy</a>
-            <a href="#terms">Terms of Use</a>
+            <a href="#footer">Legal Disclaimer</a>
+            <a href="#footer">Privacy Policy</a>
+            <a href="#footer">Terms of Use</a>
           </div>
         </div>
         <div className="copyright">© 2026 Crestmark Ventures. All rights reserved.</div>

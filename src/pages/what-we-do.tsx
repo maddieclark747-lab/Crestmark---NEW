@@ -42,11 +42,11 @@ const multifamilyItems = [
 ];
 
 const navItems = [
-  ["About", "mandate"],
-  ["What We Do", "what-we-do"],
-  ["Projects", "multifamily"],
-  ["Partner With Us", "opportunity"],
-  ["Contact", "footer"],
+  ["About", "/about"],
+  ["What We Do", "/what-we-do"],
+  ["Projects", "/projects"],
+  ["Partner With Us", "/partnerships"],
+  ["Contact", "/contact"],
 ];
 
 function Button({
@@ -94,8 +94,8 @@ export default function WhatWeDoPage() {
           {navItems.map(([label, id]) => (
             <a
               key={id}
-              className={id === "what-we-do" ? "active" : ""}
-              href={`#${id}`}
+              className={id === "/what-we-do" ? "active" : ""}
+              href={id}
               onClick={() => setMenuOpen(false)}
             >
               {label}

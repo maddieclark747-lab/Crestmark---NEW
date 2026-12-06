@@ -150,7 +150,7 @@ export default function HomePage() {
               presented separately from current Crestmark activity, with each project’s context and
               role identified.
             </p>
-            <Button href="/projects" secondary>About Crestmark</Button>
+            <Button href="/about" secondary>About Crestmark</Button>
           </div>
           <div className="image-frame about-image">
             <img src={asset("a149d.png")} alt="Crestmark team in a business meeting" />
@@ -195,7 +195,7 @@ export default function HomePage() {
               on U.S. growth markets. Leadership experience is presented separately from current
               Crestmark activity, with each project’s context and role identified.
             </p>
-            <Button href="/what-we-do">View Projects</Button>
+            <Button href="/projects">View Projects</Button>
           </div>
         </section>
 

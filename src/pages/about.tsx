@@ -115,7 +115,7 @@ export default function AboutPage() {
             </p>
             <div className="button-row">
               <Button href="/submit-an-opportunity">Submit an Opportunity</Button>
-              <Button href="#leadership" variant="light">Explore Projects</Button>
+              <Button href="/projects" variant="light">Explore Projects</Button>
             </div>
           </div>
         </section>
@@ -164,7 +164,7 @@ export default function AboutPage() {
               ))}
             </div>
             <div className="leadership__button">
-              <Button href="/submit-an-opportunity" variant="outline">Explore Projects</Button>
+              <Button href="/projects" variant="outline">Explore Projects</Button>
             </div>
           </div>
         </section>

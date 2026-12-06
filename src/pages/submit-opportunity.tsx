@@ -351,7 +351,7 @@ export default function SubmitOpportunityPage() {
             </form>
           </section>
 
-          <section className="confidentiality">
+          <section className="confidentiality" id="confidentiality">
             <span>Confidentiality</span>
             <div />
             <p>Crestmark handles submitted information with discretion and uses it solely to evaluate and discuss the opportunity presented.</p>
