@@ -26,6 +26,7 @@
 - Shared `Button` component renders links — point CTA destinations via it without altering look.
 - **Responsive headings (done):** desktop H1/H2 sizes, fonts, colours untouched; all pages scale headings on phones. Tablet step (~50px hero title) added on Home, What We Do, Contact (Contact section heading too). Partnerships headings untouched (user-approved).
 - **"Have an Opportunity We Should Review?" bottom CTA (done):** light background, 112px vertical spacing. Mobile margins: Projects page CTA now uses slim 18px side insets matching the page's other phone-width sections (per user feedback that 56px looked too wide); other pages' CTA mobile insets match each page's own shell margins. Desktop/tablet keep fixed 56px side margins everywhere. Mobile stacking fixed site-wide: image always below text (Home's arrangement is the master pattern). Desktop/tablet side-by-side layouts untouched.
+- **Our Services cards — glass effect (done):** at user request (with reference image), the lower text panel of each Our Services card now has a frosted-glass treatment: translucent white background, backdrop blur, subtle border, gentle shadow. Content, spacing, sizing, and responsive layout unchanged — styling only on the text area, not the image.
 
 ## Decisions, constraints & rationale
 
@@ -34,7 +35,7 @@
 - Per-page asset folders (`/assets/home/…` etc.) resolve image name collisions; originals untouched.
 - Export nav anchor links rewritten to real routes; each page keeps its own footer design.
 - **Image recovery:** 26 of 29 original PNGs were LFS stubs; all hero images restored via user uploads, JSX paths unchanged; ask before placing if a slot can't be confidently identified.
-- Locked pages (do not modify): Home, About, What We Do, Partnerships. Projects page cleared only within user-approved scopes; CTA mobile fixes were user-approved per page (Projects CTA slim margins were latest user-requested change).
+- Locked pages (do not modify): Home, About, What We Do, Partnerships — user-approved exceptions allowed (e.g. responsive headings, CTA fixes, Our Services glass effect were explicitly requested).
 - Header standardization (done); hamburger at user request — **desktop header styling must not change; hamburger breakpoint is 820px.**
 - Link audit (done): all links fixed; `#confidentiality` anchor on Submit an Opportunity; catch-all route works.
 - Reverted Partnerships change — stays at original padding.
@@ -49,5 +50,5 @@
 - Social media links absent; user may supply profiles.
 - Opportunity form file uploads: filenames saved but files not transferred anywhere — awaiting confirmation on storage.
 - Remaining stubbed images (non-hero slots) may need user uploads.
-- User hasn't reviewed shared header, restored cards, expand/collapse, CTA fixes, responsive heading steps, or the CTA mobile stacking/margin fixes; may request tweaks. New Projects CTA slim margins await user confirmation.
+- User hasn't reviewed shared header, restored cards, expand/collapse, CTA fixes, responsive heading steps, CTA mobile stacking/margin fixes, or the Our Services glass effect; may request tweaks. New Projects CTA slim margins await user confirmation.
 - Expanded-card copy sources: user's Figma prototype/screenshot; request further content rather than inventing.
