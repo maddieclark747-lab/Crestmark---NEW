@@ -6,6 +6,7 @@
 - Pages: Home, About, What We Do, Partnerships, Submit an Opportunity, Contact, plus Projects (original root app content).
 - User requires: preserve original designs/content exactly, no invented content, no stock photos/placeholders, explain plan before major changes, no removal of existing functionality. Works incrementally, page by page; occasionally refers to pages by the wrong name — resolve by inspecting the instructions' content.
 - User is the current owner after a Bolt account transfer; supplies original image files directly (uploads into `public/images`) rather than using git LFS.
+- GitHub repo: `https://github.com/maddieclark747-lab/Crestmark---NEW` (public, 47 commits) — accessible read-only; used as authoritative source for recovering original designs.
 
 ## Brand personality & voice
 
@@ -19,7 +20,8 @@
 - Heroes use dark overlays + cover cropping with background-image pattern; preserve overlays when swapping image paths.
 - Shared header/footer design language: white header bar, uppercase Lato nav links with gold active state (per current page), gold "Submit an opportunity" pill button, dark navy footer with gold column headings and copyright bar including Legal Disclaimer / Privacy Policy / Terms of Use items.
 - **Navigation is one shared `SiteHeader` component** used by all seven pages (master = approved Projects page header): white bar, 177×46 logo, full nav links always visible — **no hamburger menu at any width** (links tighten spacing/font-size on smaller screens, wrap on narrow phones). Active state derived from router; logo links home. Standardized on the Projects header logo.
-- **Projects page:** user says current project cards no longer match their original design and wants the original card design restored (layout, proportions, image sizing, typography, spacing, borders, colors, hover effects), keeping images/titles/descriptions intact, responsive, links working. Current card styling is a later custom rebuild (3-column grid, 2/1 responsive, detail modal); the original card design is NOT available locally (not in Figma exports) — restoration is blocked awaiting the user's source (repo link, screenshot, or files). Do not invent a replacement. Hero, intro, and navy opportunity CTA section on Projects page are not to be redesigned.
+- **Projects page cards (restored):** original card design recovered from commit `7252b322` (`src/pages/projects.css`, card markup was unchanged) plus user-provided screenshot as visual reference. Restored: 16px outer padding and corners, 205px image height with 8px corners, 523px card height, dark location text, gray fact labels, original lift/shadow hover, original tablet/mobile responsive behavior. A later redundant narrow-screen override was removed so the original 180px mobile image height applies. Grid (3-col, 2/1 responsive) and detail modal behavior kept as-is.
+- Projects page hero, intro, and navy opportunity CTA section are not to be redesigned.
 
 ## Decisions, constraints & rationale
 
@@ -29,16 +31,16 @@
 - Export nav anchor links rewritten to real routes; each page keeps its own footer design (headers are now shared).
 - **Image recovery:** originally 26 of 29 unique PNGs were LFS stubs. All hero images restored via user uploads, JSX paths unchanged; ask before placing if a slot can't be confidently identified.
 - Locked pages (do not modify): Home, About, What We Do, Partnerships. Projects page cleared for modification, but only within user-approved scopes.
-- Header standardization (done): replaced seven separate header implementations with the single shared `SiteHeader`; per-page header markup/menu state removed; old per-page header CSS unused; verified, builds cleanly. **Do not modify header.**
-- Link audit (done): all nav/CTA/footer/internal links fixed across all seven pages; `#confidentiality` anchor added on Submit an Opportunity; verified no dead links, catch-all route works.
+- Header standardization (done): single shared `SiteHeader` replaces seven per-page headers. **Do not modify header.**
+- Link audit (done): all nav/CTA/footer/internal links fixed; `#confidentiality` anchor added on Submit an Opportunity; no dead links; catch-all route works.
+- **Project card restoration (done):** sourced from commit `7252b322` + user screenshot; only card CSS rules restored in `src/pages/projects.css`; content, images, modal, links, backgrounds, other sections untouched; build verified clean.
 - Forms (Contact, Opportunity) client-only "thank you" states; Supabase persistence offered — pending user confirmation.
 - No social media links exist anywhere on the site (flagged to user).
 
 ## Open questions & assumptions
 
-- **Project card restoration (blocked):** original card design source not found locally; asked user for GitHub repo link, screenshot, or original card files. No card changes made.
 - Legal Disclaimer / Privacy Policy / Terms of Use appear in every footer but no legal pages exist; dedicated pages offered — awaiting decision.
 - Social media links absent; user may supply profiles to add to footers.
 - Awaiting user confirmation: Supabase persistence for form submissions; possible dedicated legal routes.
 - Remaining stubbed images (Submit an Opportunity non-hero slots, if any) still need user uploads.
-- User hasn't yet reviewed the new shared header; may request visual tweaks.
+- User hasn't yet reviewed the shared header or the restored project cards; may request visual tweaks to either.
