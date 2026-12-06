@@ -119,6 +119,10 @@ export default function SubmitOpportunityPage() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
     const data = new FormData(form);
     const checkboxes = form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
     setStatus("sending");

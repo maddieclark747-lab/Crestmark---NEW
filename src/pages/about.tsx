@@ -180,7 +180,7 @@ export default function AboutPage() {
               provide a timely initial response.
             </p>
             <div className="button-row">
-              <Button href="mailto:opportunities@crestmarkventures.com">Submit an Opportunity</Button>
+              <Button href="/submit-an-opportunity">Submit an Opportunity</Button>
               <Button href="mailto:info@crestmarkventures.com" variant="outline">Contact Crestmark</Button>
             </div>
           </div>

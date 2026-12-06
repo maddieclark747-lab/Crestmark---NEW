@@ -204,8 +204,8 @@ export default function HomePage() {
               we will review and provide a timely initial response.
             </p>
             <div className="button-row">
-              <Button href="mailto:opportunities@crestmarkventures.com">Submit an Opportunity</Button>
-              <Button href="mailto:contact@crestmarkventures.com" secondary>Contact Crestmark</Button>
+              <Button href="/submit-an-opportunity">Submit an Opportunity</Button>
+              <Button href="mailto:info@crestmarkventures.com" secondary>Contact Crestmark</Button>
             </div>
           </div>
           <img className="opportunity-image" src={asset("f13ef.png")} alt="Business partners discussing an opportunity" />

@@ -80,6 +80,7 @@ function ContactForm() {
         phone: String(data.get("phone") ?? ""),
         subject: String(data.get("subject") ?? ""),
         message: String(data.get("message") ?? ""),
+        consent: Boolean(data.get("consent")),
       });
       setStatus("sent");
       form.reset();

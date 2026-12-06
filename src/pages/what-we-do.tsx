@@ -154,11 +154,11 @@ export default function WhatWeDoPage() {
               </p>
             </div>
             <div className="button-row">
-              <Button href="mailto:opportunities@crestmarkventures.com">
+              <Button href="/submit-an-opportunity">
                 Submit an Opportunity
               </Button>
               <Button
-                href="mailto:contact@crestmarkventures.com"
+                href="mailto:info@crestmarkventures.com"
                 variant="light"
               >
                 Contact Crestmark
