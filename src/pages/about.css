@@ -425,6 +425,8 @@
     grid-column: 1;
   } .page-about .leader--reverse .leader__portrait {
     grid-row: 1;
+  } .page-about .leader--reverse .leader__copy {
+    grid-row: 2;
   } .page-about .leader__portrait {
     width: 200px;
     height: 200px;
