@@ -16,30 +16,28 @@
 
 - Stack: React 19, Vite 8, Tailwind 4 (present but exports use plain CSS classes in markup), TypeScript.
 - Fonts: DM Sans, Inter, Lato — mixed CDN (Figma) and one local font file; plan is local file globally.
-- Each export is a self-contained one-page site with its own header, footer, hero, and shared footer columns/nav items (same six nav items across pages).
-- Assets: hash-named `/assets/<hash>.png`; same name ≠ same image across pages in some cases. Image identity confirmed by matching uploaded dimensions to original slot sizing.
 - Heroes use dark overlays + cover cropping with background-image pattern; preserve overlays when swapping image paths.
-- Shared header/footer design language: uppercase nav links, gold "Submit an opportunity" pill button, dark navy footer with gold column headings and copyright bar including Legal Disclaimer / Privacy Policy / Terms of Use items.
+- Shared header/footer design language: white header bar, uppercase Lato nav links with gold active state (per current page), gold "Submit an opportunity" pill button, dark navy footer with gold column headings and copyright bar including Legal Disclaimer / Privacy Policy / Terms of Use items.
+- **Navigation is now one shared `SiteHeader` component** used by all seven pages (master = approved Projects page header): white bar, 177×46 logo, full nav links always visible — **no hamburger menu at any width** (links tighten spacing/font-size on smaller screens, wrap on narrow phones). Active state derived from router; logo links home. Three different logo files existed; standardized on the Projects header logo.
 - Projects page: full-height hero, centered intro, 3-column project card grid (2/1 responsive) with detail modal, dark navy opportunity CTA section.
 
 ## Decisions, constraints & rationale
 
 - Single app: react-router routes `/`, `/about`, `/what-we-do`, `/projects` (original content unchanged), `/partnerships`, `/contact`, `/submit-an-opportunity`; catch-all redirects to homepage.
-- Stylesheets cannot be merged (colliding class names); each page's CSS scoped under a page class. These fixes are done and must not be undone.
+- Stylesheets cannot be merged (colliding class names); each page's CSS scoped under a page class. These fixes are done and must not be undone. Shared `SiteHeader` uses its own uniquely-prefixed stylesheet (checked for collisions).
 - Per-page asset folders (`/assets/home/…` etc.) resolve image name collisions; originals untouched.
-- Export nav anchor links rewritten to real routes; each page keeps its own header/footer design.
+- Export nav anchor links rewritten to real routes; each page keeps its own footer design (headers are now shared).
 - **Image recovery:** originally 26 of 29 unique PNGs were LFS stubs. All hero images restored via user uploads, JSX paths unchanged; ask before placing if a slot can't be confidently identified.
-- Locked pages (do not modify): Home, About, What We Do, Partnerships.
+- Locked pages (do not modify): Home, About, What We Do, Partnerships. Projects page was cleared for modification and restyled; user may request tweaks after review.
+- **Header standardization (done):** replaced seven separate header implementations (differing markup, class names, hamburger menus, logo behaviours) with the single shared `SiteHeader`; per-page header markup/menu state removed. Old per-page header CSS remains but unused. Verified per-page and builds cleanly.
+- **Link audit (done):** full nav/CTA/footer/internal-link audit across all seven pages; all nav links fixed to real routes, footer legal links re-pointed, `#confidentiality` anchor added on Submit an Opportunity. Verified: logos → home, all CTAs, tel:/mailto: links, project modal, no dead links, catch-all route.
 - Forms (Contact, Opportunity) client-only "thank you" states; Supabase persistence offered — pending user confirmation.
-- Projects page fix (done): issue was malformed `projects.css`; rebuilt as scoped stylesheet reusing site patterns. All content/images unchanged.
-- **Link audit (done):** full nav/CTA/footer/internal-link audit across all seven pages. Fixed: (1) What We Do nav items (desktop + mobile) pointed to in-page anchors → now real page routes; (2) Home "About Crestmark" → About; (3) Home "View Projects" → Projects; (4) About hero "Explore Projects" → Projects; (5) About lower "Explore Projects" → Projects; (6) Projects footer legal links re-pointed to About page's working pattern; (7) added `#confidentiality` anchor on Submit an Opportunity for its legal links.
-- Verified working: all logos → home, all "Submit an Opportunity" CTAs, tel:/mailto: links, contact/partnerships route maps, project modal, no `href="#"` dead links, catch-all route.
 - No social media links exist anywhere on the site (flagged to user).
 
 ## Open questions & assumptions
 
-- Legal Disclaimer / Privacy Policy / Terms of Use appear in every footer but no legal pages exist; currently scroll to top/footer or Confidentiality section. User offered dedicated pages — awaiting decision.
+- Legal Disclaimer / Privacy Policy / Terms of Use appear in every footer but no legal pages exist; currently scroll to top/footer or Confidentiality section. Dedicated pages offered — awaiting decision.
 - Social media links absent; user may supply profiles to add to footers.
 - Awaiting user confirmation: Supabase persistence for form submissions; possible dedicated legal routes.
 - Remaining stubbed images (Submit an Opportunity non-hero slots, if any) still need user uploads.
-- Projects page was cleared for modification and restyled; user may request tweaks after review.
+- User hasn't yet reviewed the new shared header; may request visual tweaks (e.g. rethinking logo file choice or link order).
