@@ -18,7 +18,7 @@
 - Fonts: DM Sans, Inter, Lato — mixed CDN (Figma) and one local font file; plan is local file globally.
 - Each export is a self-contained one-page site with its own header, footer, hero, and shared footer columns/nav items (same six nav items across pages).
 - Assets: hash-named `/assets/<hash>.png`; same name ≠ same image across pages in some cases (e.g. `f09a6.png`).
-- What We Do page imagery: building hero, residential construction, industrial site, hotel, three housing strategy cards, opportunity meeting image (eight slots total).
+- Image identity in slots can be confirmed by matching uploaded dimensions to original slot sizing.
 
 ## Decisions, constraints & rationale
 
@@ -27,12 +27,13 @@
 - Per-page asset folders (`/assets/home/…`, `/assets/about/…`) resolve image name collisions; originals untouched.
 - Export nav anchor links rewritten to real routes; each page keeps its own header/footer design.
 - Root Vite config simplified (removed missing Figma settings file import).
-- **Image recovery progress:** Originally 26 of 29 unique page PNGs were Git LFS pointer stubs. **Homepage, About, and What We Do pages now fully restored** — What We Do used 8 uploaded originals (hero, residential construction, industrial land, hospitality, three housing strategy cards, opportunity meeting image) mapped in place; JSX paths unchanged. Homepage confirmed correct by user and must not be modified; About also locked.
-- Remaining stubbed images affect Partnerships, Contact, and other pages; agreed process is user uploads originals per page, mapped to slots in place. If an image's slot can't be confidently identified, ask the user before placing it.
+- **Image recovery progress:** Originally 26 of 29 unique page PNGs were Git LFS pointer stubs. **Homepage, About, What We Do, and Partnerships pages now fully restored** — Partnerships used 3 uploaded originals (handshake hero, team collaboration image, opportunity meeting image) mapped by content + dimensions, JSX paths unchanged.
+- Homepage confirmed correct by user and locked; About, What We Do, and Partnerships also locked — do not modify.
+- Remaining stubbed images affect Contact, Submit an Opportunity, and possibly others; agreed process is user uploads originals per page, mapped to slots in place. If an image's slot can't be confidently identified, ask the user before placing it.
 - Forms (Contact, Opportunity) client-only "thank you" states; Supabase persistence offered — pending user confirmation. File uploads session-only unless persisted.
 
 ## Open questions & assumptions
 
-- **Next:** user to supply original image uploads for remaining pages one at a time (Partnerships, Contact, Submit an Opportunity, etc.).
+- **Next:** user to supply original image uploads for remaining pages one at a time (Contact, Submit an Opportunity, etc.).
 - Awaiting user confirmation: Supabase persistence for form submissions? Route naming adjustments if user disagrees with proposed paths?
 - Unknown: whether original GitHub repo/LFS access exists as fallback for hydrating remaining stubbed images; user may instead keep supplying originals directly.
