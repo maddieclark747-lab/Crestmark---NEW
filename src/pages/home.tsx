@@ -151,7 +151,7 @@ export default function HomePage() {
                 <div className="service-copy">
                   <h3>{service.title}</h3>
                   <p>{service.copy}</p>
-                  <a href="/submit-an-opportunity">View more</a>
+                  <a href="/what-we-do">View more</a>
                 </div>
               </article>
             ))}
