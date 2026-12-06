@@ -396,6 +396,7 @@
 }
 
 .page-projects .opportunity-wrap {
+  width: min(calc(100% - 112px), 1330px);
   padding: 112px 0;
 }
 
@@ -607,6 +608,10 @@
     width: calc(100% - 64px);
   }
 
+  .page-projects .opportunity-wrap {
+    width: calc(100% - 112px);
+  }
+
   .page-projects .project-grid {
     gap: 36px;
   }
@@ -776,6 +781,10 @@
   .page-projects .projects-intro,
   .page-projects .project-grid {
     width: calc(100% - 36px);
+  }
+
+  .page-projects .opportunity-wrap {
+    width: calc(100% - 112px);
   }
 
   .page-projects .overview {
