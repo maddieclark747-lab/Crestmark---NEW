@@ -196,7 +196,7 @@ export default function SubmitOpportunityPage() {
 
       <main>
         <section className="hero">
-          <img alt="A business meeting about a new opportunity" className="hero-image" src="/assets/submit-opportunity/fac85.png" />
+          <img alt="A business meeting about a new opportunity" className="hero-image" src="/images/Frame_85.png" />
           <div className="hero-overlay" />
           <div className="hero-content">
             <div>
