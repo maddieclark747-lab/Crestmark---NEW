@@ -101,9 +101,7 @@ export default function PartnershipsPage() {
               <h1>
                 Building Strong
                 <br />
-                Partnerships and
-                <br />
-                Foundations
+                Partnerships and Foundations
               </h1>
               <p>
                 Crestmark collaborates with experienced partners who contribute the expertise,

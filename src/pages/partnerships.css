@@ -109,7 +109,7 @@
 } .page-partnerships .hero__content {
   position: relative;
   display: flex;
-  width: min(768px, 75vw);
+  width: min(980px, 78vw);
   flex-direction: column;
   gap: 48px;
 } .page-partnerships h1, .page-partnerships h2, .page-partnerships h3 {
