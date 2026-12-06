@@ -401,7 +401,8 @@
   grid-template-columns: minmax(0, 610px) minmax(0, 1fr);
   gap: 41px;
   overflow: hidden;
-  background: #081d3d;
+  background: #f0f0f0;
+  color: var(--ink);
 }
 
 .page-projects .opportunity > img {
@@ -417,11 +418,11 @@
   flex-direction: column;
   gap: 24px;
   padding: 48px 56px 48px 0;
-  color: #f1f1f0;
+  color: var(--muted);
 }
 
 .page-projects .opportunity h2 {
-  color: #f1f1f0;
+  color: var(--ink);
 }
 
 .page-projects .opportunity p {
