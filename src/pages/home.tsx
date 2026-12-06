@@ -9,12 +9,12 @@ const asset = (name: string) => `/assets/home/${name}`;
 const services = [
   {
     title: "Residential Land Development",
-    image: "4a2b7.png",
+    image: "af004.png",
     copy: "We identify and advance residential land through market analysis, planning, entitlement, infrastructure coordination and builder-focused execution.",
   },
   {
     title: "Industrial",
-    image: "af004.png",
+    image: "4a2b7.png",
     copy: "We acquire, entitle and position industrial land for developers, businesses and end users, with selective participation in site preparation.",
   },
   {
