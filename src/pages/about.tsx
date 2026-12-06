@@ -3,24 +3,25 @@ import "./about.css";
 import { useState } from "react";
 
 const assets = "/assets/about";
+const uploadedImages = "/images";
 
 const leaders = [
   {
     name: "Arik Auerbach, LL.B.",
     role: "CHIEF EXECUTIVE OFFICER",
-    image: `${assets}/39c56.png`,
+    image: `${uploadedImages}/Arik_Auerbach,_LL.B..png`,
     bio: "Arik leads Crestmark’s strategy, U.S. market expansion and real estate development and investment activities. He brings more than 25 years of legal, business and real estate experience. Before entering real estate in 2002, he practised corporate and commercial law in Canada, advising on mergers and acquisitions, financing, banking matters and corporate restructuring. Since then, he has led the identification, acquisition, capitalization and advancement of real estate assets across Canada and the United States. His experience includes industrial development, residential land development, planning and entitlement, multifamily and office acquisitions, commercial development, and single-family and townhouse communities. He has developed approximately 2,000 condominium units. His legal background informs his approach to transaction structuring, negotiation, risk management and strategic partnerships. He remains engaged from sourcing and underwriting through acquisition, financing, planning, development and execution.",
   },
   {
     name: "Ronny Bukovsky",
     role: "CHIEF INVESTMENT OFFICER",
-    image: `${assets}/05b61.png`,
+    image: `${uploadedImages}/Ronny_Bukovsky.png`,
     bio: "Ronny leads Crestmark’s investment strategy, opportunity evaluation, acquisitions and capital deployment. He brings more than 25 years of experience in real estate investment, development, construction, business strategy and entrepreneurship. His background includes acquiring, developing and managing real estate assets, overseeing construction projects and directing business initiatives across multiple industries. Earlier in his career, he founded and operated a retail chain, building hands-on experience in operations, finance, leadership and organizational growth. Across his real estate work, he has combined investment judgment with practical understanding of how projects are capitalized, built, leased and sold. Ronny evaluates opportunities through market fundamentals, risk, financing, development and operating considerations, and the strength of the business plan. He builds strategic partnerships and long-standing business relationships, with a focus on alignment, accountability and disciplined decision-making. His approach combines strategic perspective with practical execution and a clear path to long-term value.",
   },
   {
     name: "Michael Kharlab",
     role: "MANAGING PARTNER",
-    image: `${assets}/9e8ed.png`,
+    image: `${uploadedImages}/Michael_Kharlab.png`,
     bio: "Michael contributes to opportunity sourcing, investment analysis, transaction structuring, capitalization and asset strategy. Active in real estate since 2010, he has worked across residential, multifamily, commercial, mortgage and hospitality investments. His experience spans market research, acquisition, financial underwriting, debt and equity structuring, renovation and repositioning oversight, asset management and disposition planning. Before focusing on real estate, he spent approximately 20 years in information technology and telecommunications, experience that informs his analytical, systems and project-management approach.",
   },
 ];
@@ -104,7 +105,7 @@ export default function AboutPage() {
 
       <main id="top">
         <section className="hero">
-          <img className="hero__image" src={`${assets}/708e5.png`} alt="" />
+          <img className="hero__image" src={`${uploadedImages}/AdobeStock_229832913_1.png`} alt="" />
           <div className="hero__shade" />
           <div className="hero__content shell">
             <h1>About Crestmark Ventures</h1>
@@ -193,7 +194,7 @@ export default function AboutPage() {
         </section>
 
         <section className="opportunity shell" id="opportunity">
-          <img src={`${assets}/5a21a.png`} alt="Crestmark team reviewing plans together" />
+          <img src={`${uploadedImages}/image_60.png`} alt="Crestmark team reviewing plans together" />
           <div className="opportunity__content">
             <h2>Have an Opportunity We Should Review?</h2>
             <p>
