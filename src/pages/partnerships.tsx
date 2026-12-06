@@ -3,9 +3,9 @@ import "./partnerships.css";
 import { useState } from "react";
 
 const assets = {
-  hero: "/assets/partnerships/c295f.png",
-  team: "/assets/partnerships/3b0f4.png",
-  meeting: "/assets/partnerships/a153b.png",
+  hero: "/images/Frame_186.png",
+  team: "/images/image_57.png",
+  meeting: "/images/image_25.png",
   logo: "/assets/partnerships/c237b.svg",
   footerLogo: "/assets/partnerships/7f617.svg",
   operating: "/assets/partnerships/a2257.svg",
