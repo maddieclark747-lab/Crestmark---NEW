@@ -139,7 +139,7 @@ function ProjectCard({ project }: { project: Project }) {
           onClick={() => setIsExpanded((expanded) => !expanded)}
           type="button"
         >
-          {isExpanded ? "Show less" : "View project details"}
+          View project details
           <img src="/assets/0da08.svg" alt="" />
         </button>
         <div
