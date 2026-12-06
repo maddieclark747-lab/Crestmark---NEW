@@ -134,7 +134,6 @@ export default function PartnershipsPage() {
               <article className="partner-card" key={partner.title}>
                 {partner.house ? (
                   <span className="house-icon">
-                    <span />
                     <img alt="" height="24" src={partner.icon} width="24" />
                   </span>
                 ) : (
