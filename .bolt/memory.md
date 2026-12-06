@@ -20,8 +20,8 @@
 - Heroes use dark overlays + cover cropping with background-image pattern; preserve overlays when swapping image paths.
 - Shared header/footer design language: white header bar, uppercase Lato nav links with gold active state (per current page), gold "Submit an opportunity" pill button, dark navy footer with gold column headings and copyright bar including Legal Disclaimer / Privacy Policy / Terms of Use items.
 - **Navigation is one shared `SiteHeader` component** used by all seven pages (master = approved Projects page header): white bar, 177×46 logo, full nav links always visible — **no hamburger menu at any width** (links tighten spacing/font-size on smaller screens, wrap on narrow phones). Active state derived from router; logo links home. Standardized on the Projects header logo.
-- **Projects page cards (restored):** original card design recovered from commit `7252b322` (`src/pages/projects.css`, card markup was unchanged) plus user-provided screenshot as visual reference. Restored: 16px outer padding and corners, 205px image height with 8px corners, 523px card height, dark location text, gray fact labels, original lift/shadow hover, original tablet/mobile responsive behavior. A later redundant narrow-screen override was removed so the original 180px mobile image height applies. Grid (3-col, 2/1 responsive) and detail modal behavior kept as-is.
-- Projects page hero, intro, and navy opportunity CTA section are not to be redesigned.
+- **Projects page cards (restored):** original card design recovered from commit `7252b322` (`src/pages/projects.css`) plus user-provided screenshot as visual reference. Restored: 16px outer padding and corners, 205px image height with 8px corners, 523px card height, dark location text, gray fact labels, original lift/shadow hover, original tablet/mobile responsive behavior (original 180px mobile image height). Grid (3-col, 2/1 responsive) and detail modal behavior kept as-is.
+- **Projects "Have an Opportunity We Should Review?" CTA section:** light background, 112px vertical spacing; side margins now fixed at 56px at every screen width (desktop, tablet, phone) per user request. Other Projects sections (hero, intro) keep their own inset style.
 
 ## Decisions, constraints & rationale
 
@@ -30,10 +30,12 @@
 - Per-page asset folders (`/assets/home/…` etc.) resolve image name collisions; originals untouched.
 - Export nav anchor links rewritten to real routes; each page keeps its own footer design (headers are now shared).
 - **Image recovery:** originally 26 of 29 unique PNGs were LFS stubs. All hero images restored via user uploads, JSX paths unchanged; ask before placing if a slot can't be confidently identified.
-- Locked pages (do not modify): Home, About, What We Do, Partnerships. Projects page cleared for modification, but only within user-approved scopes.
+- Locked pages (do not modify): Home, About, What We Do, Partnerships. Projects page cleared for modification, but only within user-approved scopes — user has accepted small spacing adjustments there (e.g., the 56px CTA margins).
 - Header standardization (done): single shared `SiteHeader` replaces seven per-page headers. **Do not modify header.**
 - Link audit (done): all nav/CTA/footer/internal links fixed; `#confidentiality` anchor added on Submit an Opportunity; no dead links; catch-all route works.
-- **Project card restoration (done):** sourced from commit `7252b322` + user screenshot; only card CSS rules restored in `src/pages/projects.css`; content, images, modal, links, backgrounds, other sections untouched; build verified clean.
+- Project card restoration (done): sourced from commit `7252b322` + user screenshot; build verified clean.
+- **Reverted:** a Partnerships page change was undone at user request — Partnerships is back to original padding and must stay untouched.
+- Projects CTA margin change (done): fixed 56px side margins at all widths; everything else in that section untouched; build passes.
 - Forms (Contact, Opportunity) client-only "thank you" states; Supabase persistence offered — pending user confirmation.
 - No social media links exist anywhere on the site (flagged to user).
 
@@ -44,3 +46,4 @@
 - Awaiting user confirmation: Supabase persistence for form submissions; possible dedicated legal routes.
 - Remaining stubbed images (Submit an Opportunity non-hero slots, if any) still need user uploads.
 - User hasn't yet reviewed the shared header or the restored project cards; may request visual tweaks to either.
+- User hasn't confirmed whether 56px side margins should apply to other Projects sections (hero/intro) — current change is scoped to the opportunity CTA section only.
