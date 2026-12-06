@@ -282,119 +282,117 @@
 .page-projects .project-card {
   display: flex;
   min-width: 0;
-  overflow: hidden;
+  min-height: 523px;
   flex-direction: column;
-  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eceef0;
+  border-radius: 16px;
+  padding: 16px;
   background: #fff;
-  box-shadow: 0 8px 35px rgb(31 36 41 / 6%);
-  transition: box-shadow 180ms ease, transform 180ms ease;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
 .page-projects .project-card:hover {
-  box-shadow: 0 14px 38px rgb(31 36 41 / 13%);
-  transform: translateY(-4px);
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgb(0 0 0 / 18%);
 }
 
 .page-projects .location {
-  color: var(--gold);
-  font-family: "Lato:Bold", Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 16px;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-}
-
-.page-projects .project-card > .location {
-  padding: 24px 24px 0;
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-family: "Inter:Semi Bold", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 32px;
 }
 
 .page-projects .project-image {
   display: block;
   width: 100%;
-  height: 230px;
-  margin-top: 16px;
+  height: 205px;
+  border-radius: 8px;
   object-fit: cover;
 }
 
 .page-projects .project-copy {
   display: flex;
-  min-height: 300px;
-  align-items: flex-start;
+  flex: 1;
   flex-direction: column;
-  gap: 20px;
-  padding: 24px;
+  gap: 16px;
+  padding-top: 24px;
 }
 
 .page-projects .project-copy h3 {
   color: var(--ink);
   font-family: "DM Sans:Regular", Arial, sans-serif;
-  font-size: 25px;
+  font-size: 20px;
   font-weight: 400;
-  line-height: 32px;
+  line-height: 28px;
 }
 
 .page-projects .description {
-  margin-top: 8px;
+  margin: 8px 0 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 24px;
-}
-
-.page-projects .project-fact {
-  width: 100%;
-  padding-top: 14px;
-  border-top: 1px solid #eceef0;
 }
 
 .page-projects .project-fact span,
 .page-projects .dialog-facts span {
   display: block;
-  color: var(--gold);
+  margin-bottom: 4px;
+  color: #828d97;
   font-family: "Lato:Bold", Arial, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 16px;
-  letter-spacing: 1.8px;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
 }
 
 .page-projects .project-fact p {
-  margin-top: 4px;
-  color: var(--ink);
+  margin: 0;
+  color: var(--muted);
   font-size: 14px;
-  line-height: 22px;
+  line-height: 24px;
 }
 
 .page-projects .project-fact .status {
-  color: var(--muted);
+  color: #875a1b;
 }
 
 .page-projects .detail-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  align-self: flex-start;
   gap: 8px;
   margin-top: auto;
   border: 0;
   padding: 0;
   background: transparent;
-  color: var(--gold);
+  color: #875a1b;
   font-family: "Lato:Bold", Arial, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 20px;
-  letter-spacing: 1.2px;
+  line-height: 16px;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
 }
 
+.page-projects .detail-link:hover {
+  color: #4a4030;
+}
+
 .page-projects .detail-link img {
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
   transition: transform 180ms ease;
 }
 
 .page-projects .detail-link:hover img {
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 
 .page-projects .opportunity-wrap {
@@ -610,11 +608,7 @@
   }
 
   .page-projects .project-grid {
-    gap: 24px;
-  }
-
-  .page-projects .project-copy {
-    padding: 20px;
+    gap: 36px;
   }
 
   .page-projects .opportunity {
@@ -714,6 +708,28 @@
   }
 }
 
+@media (max-width: 1050px) {
+  .page-projects .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page-projects .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-projects .project-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  .page-projects .project-image {
+    height: 180px;
+  }
+}
+
 @media (max-width: 620px) {
   .page-projects .logo-button img {
     width: 148px;
@@ -778,7 +794,7 @@
     margin-top: 40px;
   }
 
-  .page-projects .project-copy {
+  .page-projects .project-card {
     min-height: 0;
   }
 
