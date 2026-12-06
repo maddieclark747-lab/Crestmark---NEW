@@ -72,7 +72,7 @@
   align-items: center;
   padding: 0 56px;
   background:
-    linear-gradient(rgb(0 0 0 / 48%), rgb(0 0 0 / 48%)),
+    linear-gradient(rgb(0 0 0 / 38%), rgb(0 0 0 / 38%)),
     url("/images/Hero.png") center 44% / cover no-repeat;
 } .page-what-we-do .hero__content {
   display: flex;
