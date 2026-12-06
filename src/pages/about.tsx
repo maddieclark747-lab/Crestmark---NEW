@@ -1,6 +1,6 @@
 import "./about.css";
 
-import { useState } from "react";
+import SiteHeader from "../components/SiteHeader";
 
 const assets = "/assets/about";
 const uploadedImages = "/images";
@@ -72,36 +72,9 @@ function Button({
 }
 
 export default function AboutPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
-
   return (
     <div className="page page-about">
-      <header className="header">
-        <a href="/" aria-label="Crestmark Ventures home" onClick={closeMenu}>
-          <img className="header__logo" src={`${assets}/8cc49.svg`} alt="Crestmark Ventures" />
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-        <nav className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label="Primary navigation">
-          <a className="nav__active" href="/about" onClick={closeMenu}>About</a>
-          <a href="/what-we-do" onClick={closeMenu}>What We Do</a>
-          <a href="/projects" onClick={closeMenu}>Projects</a>
-          <a href="/partnerships" onClick={closeMenu}>Partner With Us</a>
-          <a href="/contact" onClick={closeMenu}>Contact</a>
-          <Button href="/submit-an-opportunity">Submit an Opportunity</Button>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="top">
         <section className="hero">

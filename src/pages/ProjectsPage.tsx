@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
+
 import { Link } from "react-router-dom";
+
+import SiteHeader from "../components/SiteHeader";
 
 import "./projects.css";
 
@@ -122,7 +125,6 @@ function ProjectCard({
 }
 
 export default function ProjectsPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   useEffect(() => {
@@ -136,49 +138,9 @@ export default function ProjectsPage() {
     window.scrollTo(0, 0);
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
-
   return (
     <div className="site-shell page-projects">
-      <header className="header">
-        <Link className="logo-button" to="/" aria-label="Crestmark Ventures home">
-          <img src="/assets/8cc49.svg" alt="Crestmark Ventures" />
-        </Link>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <Link to="/about">About</Link>
-          <Link to="/what-we-do">What we do</Link>
-          <Link className="active" to="/projects">Projects</Link>
-          <Link to="/partnerships">Partner with us</Link>
-          <Link to="/contact">Contact</Link>
-          <Button to="/submit-an-opportunity">Submit an opportunity</Button>
-        </nav>
-        <button
-          className="menu-button"
-          aria-expanded={menuOpen}
-          aria-label="Toggle navigation"
-          onClick={() => setMenuOpen(!menuOpen)}
-          type="button"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-        {menuOpen && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
-            {[
-              ["About", "/about"],
-              ["What we do", "/what-we-do"],
-              ["Projects", "/projects"],
-              ["Partner with us", "/partnerships"],
-              ["Contact", "/contact"],
-            ].map(([label, to]) => (
-              <Link key={label} to={to} onClick={closeMenu}>
-                {label}
-              </Link>
-            ))}
-          </nav>
-        )}
-      </header>
+      <SiteHeader />
 
       <main id="top">
         <section className="hero">

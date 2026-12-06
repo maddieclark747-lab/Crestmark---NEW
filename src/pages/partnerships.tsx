@@ -1,6 +1,6 @@
 import "./partnerships.css";
 
-import { useState } from "react";
+import SiteHeader from "../components/SiteHeader";
 
 const assets = {
   hero: "/images/Frame_186.png",
@@ -84,52 +84,9 @@ function ActionButton({
 }
 
 export default function PartnershipsPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="site-shell page-partnerships">
-      <header className="site-header">
-        <a aria-label="Crestmark Ventures home" className="brand" href="/">
-          <img alt="Crestmark Ventures" height="46" src={assets.logo} width="177" />
-        </a>
-        <button
-          aria-expanded={menuOpen}
-          aria-label="Toggle navigation"
-          className="menu-toggle"
-          onClick={() => setMenuOpen((open) => !open)}
-          type="button"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-        <nav
-          aria-label="Primary navigation"
-          className={menuOpen ? "primary-nav is-open" : "primary-nav"}
-        >
-          <a href="/about" onClick={() => setMenuOpen(false)}>
-            About
-          </a>
-          <a href="/what-we-do" onClick={() => setMenuOpen(false)}>
-            What We Do
-          </a>
-          <a href="/projects" onClick={() => setMenuOpen(false)}>
-            Projects
-          </a>
-          <a className="active" href="/partnerships" onClick={() => setMenuOpen(false)}>
-            Partner With Us
-          </a>
-          <a href="/contact" onClick={() => setMenuOpen(false)}>
-            Contact
-          </a>
-          <a
-            className="nav-cta"
-            href="/submit-an-opportunity"
-            onClick={() => setMenuOpen(false)}
-          >
-            Submit an Opportunity
-          </a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="top">
         <section className="hero">

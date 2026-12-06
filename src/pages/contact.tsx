@@ -2,16 +2,12 @@ import "./contact.css";
 
 import { FormEvent, useState } from "react";
 
+import { Link } from "react-router-dom";
+
+import SiteHeader from "../components/SiteHeader";
 import { submitForm } from "../lib/submissions";
 
 const assetPath = "/assets/contact";
-
-const navItems: [string, string][] = [
-  ["About", "/about"],
-  ["What We Do", "/what-we-do"],
-  ["Projects", "/projects"],
-  ["Partner With Us", "/partnerships"],
-];
 
 const footerRoute = (link: string) =>
   ({
@@ -37,52 +33,6 @@ const footerColumns = [
 
 function scrollToContact() {
   document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
-}
-
-function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  return (
-    <header className="site-header">
-      <a className="brand-link" href="/" aria-label="Crestmark Ventures home">
-        <img
-          className="header-logo"
-          src={`${assetPath}/c237b.svg`}
-          alt="Crestmark Ventures"
-          width="177"
-          height="46"
-        />
-      </a>
-      <button
-        className="menu-toggle"
-        type="button"
-        aria-label="Toggle navigation"
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
-      <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
-        {navItems.map(([item, href]) => (
-          <a
-            key={item}
-            href={href}
-            onClick={() => setMenuOpen(false)}
-          >
-            {item}
-          </a>
-        ))}
-        <a className="nav-current" href="/contact" onClick={() => setMenuOpen(false)}>
-          Contact
-        </a>
-        <a className="nav-cta pill pill-gold" href="/submit-an-opportunity" onClick={() => setMenuOpen(false)}>
-          Submit an Opportunity
-        </a>
-      </nav>
-    </header>
-  );
 }
 
 function Hero() {
@@ -238,7 +188,7 @@ function Footer() {
     <footer>
       <div className="footer-main">
         <div className="footer-brand">
-          <a href="/" aria-label="Back to top">
+          <Link to="/" aria-label="Crestmark Ventures home">
             <img
               className="footer-logo"
               src={`${assetPath}/7f617.svg`}
@@ -246,7 +196,7 @@ function Footer() {
               width="230"
               height="60"
             />
-          </a>
+          </Link>
           <p>
             Land development and real estate investment
             <br />
@@ -258,9 +208,9 @@ function Footer() {
             <h3>{column.title}</h3>
             <div>
               {column.links.map((link) => (
-                <a key={link} href={footerRoute(link)}>
+                <Link key={link} to={footerRoute(link)}>
                   {link}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -276,7 +226,7 @@ function Footer() {
 export default function ContactPage() {
   return (
     <div className="page page-contact">
-      <Header />
+      <SiteHeader />
       <main>
         <Hero />
         <ContactSection />

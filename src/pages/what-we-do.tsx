@@ -1,6 +1,6 @@
 import "./what-we-do.css";
 
-import { useState } from "react";
+import SiteHeader from "../components/SiteHeader";
 
 const assets = "/assets/what-we-do";
 const uploadedImages = "/images";
@@ -41,14 +41,6 @@ const multifamilyItems = [
   },
 ];
 
-const navItems = [
-  ["About", "/about"],
-  ["What We Do", "/what-we-do"],
-  ["Projects", "/projects"],
-  ["Partner With Us", "/partnerships"],
-  ["Contact", "/contact"],
-];
-
 function Button({
   children,
   href,
@@ -66,44 +58,9 @@ function Button({
 }
 
 export default function WhatWeDoPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <div className="site-shell page-what-we-do">
-      <header className="header">
-        <a className="brand" href="/" aria-label="Crestmark Ventures home">
-          <img src={`${assets}/c237b.svg`} alt="Crestmark Ventures" />
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="main-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-          <span className="sr-only">Toggle navigation</span>
-        </button>
-        <nav
-          id="main-navigation"
-          className={`main-nav ${menuOpen ? "main-nav--open" : ""}`}
-          aria-label="Main navigation"
-        >
-          {navItems.map(([label, id]) => (
-            <a
-              key={id}
-              className={id === "/what-we-do" ? "active" : ""}
-              href={id}
-              onClick={() => setMenuOpen(false)}
-            >
-              {label}
-            </a>
-          ))}
-          <Button href="/submit-an-opportunity">Submit an Opportunity</Button>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="top">
         <section className="hero" id="what-we-do">

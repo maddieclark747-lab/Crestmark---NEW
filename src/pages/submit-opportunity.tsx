@@ -2,17 +2,8 @@ import "./submit-opportunity.css";
 
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
 
+import SiteHeader from "../components/SiteHeader";
 import { submitForm } from "../lib/submissions";
-
-const navRoutes: Record<string, string> = {
-  "About": "/about",
-  "What We Do": "/what-we-do",
-  "Projects": "/projects",
-  "Partner With Us": "/partnerships",
-  "Contact": "/contact",
-};
-
-const navItems = ["About", "What We Do", "Projects", "Partner With Us", "Contact"];
 
 type FieldProps = {
   label: string;
@@ -111,7 +102,6 @@ function scrollToSection(id: string) {
 }
 
 export default function SubmitOpportunityPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const fileInput = useRef<HTMLInputElement>(null);
@@ -164,35 +154,7 @@ export default function SubmitOpportunityPage() {
 
   return (
     <div className="site-shell page-submit-opportunity">
-      <header className="nav-bar">
-        <button aria-label="Crestmark Ventures home" className="logo-button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-          <img alt="Crestmark Ventures" className="nav-logo" src="/assets/submit-opportunity/c237b.svg" />
-        </button>
-        <nav aria-label="Main navigation" className={menuOpen ? "main-nav is-open" : "main-nav"}>
-          {navItems.map((item) => (
-            <a
-              href={navRoutes[item] ?? "/"}
-              key={item}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item}
-            </a>
-          ))}
-          <a className="pill nav-cta" href="/submit-an-opportunity" onClick={() => setMenuOpen(false)}>
-            Submit an Opportunity
-          </a>
-        </nav>
-        <button
-          aria-expanded={menuOpen}
-          aria-label="Toggle navigation"
-          className="menu-button"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="hero">

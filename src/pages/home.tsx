@@ -1,6 +1,8 @@
 import "./home.css";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
+
+import SiteHeader from "../components/SiteHeader";
 
 const asset = (name: string) => `/assets/home/${name}`;
 
@@ -82,7 +84,6 @@ function Button({
 
 export default function HomePage() {
   const carousel = useRef<HTMLDivElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   function moveServices(direction: number) {
     carousel.current?.scrollBy({
@@ -91,35 +92,9 @@ export default function HomePage() {
     });
   }
 
-  const closeMenu = () => setMenuOpen(false);
-
   return (
     <div className="site-shell page-home">
-      <header className="nav">
-        <a href="/" aria-label="Crestmark Ventures home">
-          <img className="nav-logo" src={asset("c237b.svg")} alt="Crestmark Ventures" />
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-expanded={menuOpen}
-          aria-label="Toggle navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-        </button>
-        <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Primary navigation">
-          <a href="/about" onClick={closeMenu}>About</a>
-          <a href="/what-we-do" onClick={closeMenu}>What We Do</a>
-          <a href="/projects" onClick={closeMenu}>Projects</a>
-          <a href="/partnerships" onClick={closeMenu}>Partner With Us</a>
-          <a href="/contact" onClick={closeMenu}>Contact</a>
-          <a className="nav-cta" href="/submit-an-opportunity" onClick={closeMenu}>
-            Submit an Opportunity
-          </a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="top">
         <section className="hero">
