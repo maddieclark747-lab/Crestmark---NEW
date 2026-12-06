@@ -357,6 +357,9 @@
     width: 100%;
   } .page-home .experience {
     grid-template-columns: 40% 1fr;
+  } .page-home .hero h1 {
+    font-size: 50px;
+    line-height: 54px;
   }
 }
 

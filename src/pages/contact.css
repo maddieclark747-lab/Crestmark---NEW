@@ -374,6 +374,12 @@
     min-height: 0;
   } .page-contact .contact-copy {
     max-width: 620px;
+  } .page-contact .hero h1 {
+    font-size: 48px;
+    line-height: 52px;
+  } .page-contact .contact-copy h2 {
+    font-size: 40px;
+    line-height: 44px;
   } .page-contact .footer-main {
     grid-template-columns: 1.5fr 1fr 1fr;
   } .page-contact .footer-brand {
