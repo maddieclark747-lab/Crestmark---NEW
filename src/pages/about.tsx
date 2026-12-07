@@ -100,7 +100,7 @@ export default function AboutPage() {
               Crestmark Ventures grew from a friendship of more than two decades between Arik Auerbach and
               Ronny Bukovsky, grounded in mutual trust, shared ambition and a common interest in real estate.
               Arik brought extensive Canadian development experience; Ronny brought real estate investment
-              and development experience, an entrepreneurial perspective and U.S. relationships through CFPGroup.
+              and development experience, an entrepreneurial perspective and U.S. relationships through CFP Group.
             </p>
             <p>
               Together, they built Crestmark to pursue selected development and investment opportunities,
