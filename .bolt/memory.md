@@ -15,7 +15,7 @@
 
 ## Visual design & UX direction
 
-- Stack: React 19, Vite 7 (`^7.1.0` — downgraded from 8 to fix WebContainer hang), `@vitejs/plugin-react` `^5.0.0`, Tailwind 4 (present but exports use plain CSS classes in markup), TypeScript.
+- Stack: React 19, Vite 8, Tailwind 4 (present but exports use plain CSS classes in markup), TypeScript.
 - Fonts: DM Sans, Inter, Lato — mixed CDN (Figma) and one local font file; plan is local file globally.
 - Heroes use dark overlays + cover cropping with background-image pattern; preserve overlays when swapping image paths.
 - Shared header/footer design language: white header bar, uppercase Lato nav links with gold active state, gold "Submit an opportunity" pill button, dark navy footer with gold column headings and copyright bar including Legal Disclaimer / Privacy Policy / Terms of Use items.
@@ -25,8 +25,8 @@
 - **Expandable project cards (done):** cards toggle collapsed ↔ expanded (supporting copy from Figma prototype); smooth animation, "Show less", keyboard-accessible, all breakpoints. Old modal flow removed.
 - Shared `Button` component renders links — point CTA destinations via it without altering look.
 - **Responsive headings (done):** desktop H1/H2 sizes, fonts, colours untouched; all pages scale headings on phones. Tablet step (~50px hero title) added on Home, What We Do, Contact (Contact section heading too). Partnerships headings untouched (user-approved).
-- **"Have an Opportunity We Should Review?" bottom CTA (done):** light background, 112px vertical spacing. Mobile margins: Projects page CTA uses slim 18px side insets matching that page's phone-width sections; other pages' CTA mobile insets match each page's own shell margins. Desktop/tablet keep fixed 56px side margins everywhere. Mobile stacking fixed site-wide: image always below text (Home's arrangement is the master pattern). Desktop/tablet side-by-side layouts untouched.
-- **Our Services cards — glass effect (done):** lower text panel of each card has frosted-glass treatment (translucent white, backdrop blur, subtle border, gentle shadow). Content/spacing/layout unchanged; styling only on text area.
+- **"Have an Opportunity We Should Review?" bottom CTA (done):** light background, 112px vertical spacing. Mobile margins: Projects page CTA now uses slim 18px side insets matching the page's other phone-width sections (per user feedback that 56px looked too wide); other pages' CTA mobile insets match each page's own shell margins. Desktop/tablet keep fixed 56px side margins everywhere. Mobile stacking fixed site-wide: image always below text (Home's arrangement is the master pattern). Desktop/tablet side-by-side layouts untouched.
+- **Our Services cards — glass effect (done):** at user request (with reference image), the lower text panel of each Our Services card now has a frosted-glass treatment: translucent white background, backdrop blur, subtle border, gentle shadow. Content, spacing, sizing, and responsive layout unchanged — styling only on the text area, not the image.
 
 ## Decisions, constraints & rationale
 
@@ -35,14 +35,13 @@
 - Per-page asset folders (`/assets/home/…` etc.) resolve image name collisions; originals untouched.
 - Export nav anchor links rewritten to real routes; each page keeps its own footer design.
 - **Image recovery:** 26 of 29 original PNGs were LFS stubs; all hero images restored via user uploads, JSX paths unchanged; ask before placing if a slot can't be confidently identified.
-- Locked pages (do not modify): Home, About, What We Do, Partnerships — user-approved exceptions allowed (e.g. responsive headings, CTA fixes, glass effect were explicitly requested).
+- Locked pages (do not modify): Home, About, What We Do, Partnerships — user-approved exceptions allowed (e.g. responsive headings, CTA fixes, Our Services glass effect were explicitly requested).
 - Header standardization (done); hamburger at user request — **desktop header styling must not change; hamburger breakpoint is 820px.**
 - Link audit (done): all links fixed; `#confidentiality` anchor on Submit an Opportunity; catch-all route works.
 - Reverted Partnerships change — stays at original padding.
 - **CTA audit (done):** fixed six broken/misleading buttons on Home/About/What We Do; standardized email to `info@crestmarkventures.com`; contact form records consent checkbox. No styling changes.
 - **Forms:** Contact and Opportunity forms connected to a real database (Supabase-style, insert-only, private) with genuine success/error states — do not fake success. Required checkboxes enforced on both.
 - Mobile changes made via responsive CSS only — no markup or desktop-size edits.
-- **Tooling:** Vite 8 (Rolldown WASM) hangs the dev server in WebContainer; fixed by pinning `vite@^7.1.0` + `@vitejs/plugin-react@^5.0.0` only — no other files touched, existing vite.config works. User must manually restart the preview process after dependency changes.
 
 ## Open questions & assumptions
 
@@ -53,4 +52,3 @@
 - Remaining stubbed images (non-hero slots) may need user uploads.
 - User hasn't reviewed shared header, restored cards, expand/collapse, CTA fixes, responsive heading steps, CTA mobile stacking/margin fixes, or the Our Services glass effect; may request tweaks. New Projects CTA slim margins await user confirmation.
 - Expanded-card copy sources: user's Figma prototype/screenshot; request further content rather than inventing.
-- Vite 7 downgrade: confirm dev server runs correctly after preview restart.
