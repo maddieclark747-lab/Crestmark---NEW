@@ -18,6 +18,7 @@ const footerRoute = (link: string) =>
     "Contact": "/contact",
     "Submit an Opportunity": "/submit-an-opportunity",
     "Privacy Policy": "/privacy-policy",
+    "Terms of Use": "/terms-of-use",
   })[link] ?? "#top";
 
 const footerColumns = [

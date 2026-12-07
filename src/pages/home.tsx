@@ -55,7 +55,7 @@ const footerRoutes: Record<string, string> = {
   "Submit an Opportunity": "/submit-an-opportunity",
   "Legal Disclaimer": "#top",
   "Privacy Policy": "/privacy-policy",
-  "Terms of Use": "#top",
+  "Terms of Use": "/terms-of-use",
 };
 
 const footerLinkRoute = (link: string) => footerRoutes[link] ?? "#top";
