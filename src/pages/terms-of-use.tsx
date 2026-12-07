@@ -274,7 +274,7 @@ export default function TermsOfUsePage() {
           </div>
           <FooterColumn title="Company" links={[["About", "/about"], ["What We Do", "/what-we-do"], ["Projects", "/projects"]]} />
           <FooterColumn title="Connect" links={[["Partner With Us", "/partnerships"], ["Contact", "/contact"], ["Submit an Opportunity", "/submit-an-opportunity"]]} />
-          <FooterColumn title="Legal" links={[["Legal Disclaimer", "#footer"], ["Privacy Policy", "/privacy-policy"], ["Terms of Use", "/terms-of-use"]]} />
+          <FooterColumn title="Legal" links={[["Legal Disclaimer", "/legal-disclaimer"], ["Privacy Policy", "/privacy-policy"], ["Terms of Use", "/terms-of-use"]]} />
         </div>
         <div className="privacy-policy__footer-bottom">© 2026 Crestmark Ventures. All rights reserved.</div>
       </footer>

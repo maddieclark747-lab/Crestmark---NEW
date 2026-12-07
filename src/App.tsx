@@ -10,6 +10,7 @@ import ContactPage from "./pages/contact";
 import SubmitOpportunityPage from "./pages/submit-opportunity";
 import PrivacyPolicyPage from "./pages/privacy-policy";
 import TermsOfUsePage from "./pages/terms-of-use";
+import LegalDisclaimerPage from "./pages/legal-disclaimer";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -33,6 +34,7 @@ function App() {
         <Route element={<SubmitOpportunityPage />} path="/submit-an-opportunity" />
         <Route element={<PrivacyPolicyPage />} path="/privacy-policy" />
         <Route element={<TermsOfUsePage />} path="/terms-of-use" />
+        <Route element={<LegalDisclaimerPage />} path="/legal-disclaimer" />
         <Route element={<HomePage />} path="*" />
       </Routes>
     </BrowserRouter>

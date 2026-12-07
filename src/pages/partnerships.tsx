@@ -251,6 +251,7 @@ export default function PartnershipsPage() {
                     : link === "Partner With Us" ? "/partnerships"
                     : link === "Contact" ? "/contact"
                     : link === "Submit an Opportunity" ? "/submit-an-opportunity"
+                    : link === "Legal Disclaimer" ? "/legal-disclaimer"
                     : link === "Privacy Policy" ? "/privacy-policy"
                     : link === "Terms of Use" ? "/terms-of-use"
                     : null;

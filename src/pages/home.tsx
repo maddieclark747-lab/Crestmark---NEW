@@ -53,7 +53,7 @@ const footerRoutes: Record<string, string> = {
   "Partner With Us": "/partnerships",
   "Contact": "/contact",
   "Submit an Opportunity": "/submit-an-opportunity",
-  "Legal Disclaimer": "#top",
+  "Legal Disclaimer": "/legal-disclaimer",
   "Privacy Policy": "/privacy-policy",
   "Terms of Use": "/terms-of-use",
 };
