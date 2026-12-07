@@ -269,7 +269,7 @@ export default function ProjectsPage() {
           <div>
             <h3>Legal</h3>
             <a href="#footer">Legal Disclaimer</a>
-            <a href="#footer">Privacy Policy</a>
+            <a href="/privacy-policy">Privacy Policy</a>
             <a href="#footer">Terms of Use</a>
           </div>
         </div>

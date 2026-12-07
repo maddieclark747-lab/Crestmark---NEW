@@ -380,7 +380,7 @@ export default function SubmitOpportunityPage() {
           <div>
             <h3>Legal</h3>
             <a href="#confidentiality">Legal Disclaimer</a>
-            <a href="#confidentiality">Privacy Policy</a>
+            <a href="/privacy-policy">Privacy Policy</a>
             <a href="#confidentiality">Terms of Use</a>
           </div>
         </div>

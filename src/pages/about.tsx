@@ -195,7 +195,7 @@ export default function AboutPage() {
           </div>
           <FooterColumn title="Company" links={[["About", "/about"], ["What We Do", "/what-we-do"], ["Projects", "/projects"]]} />
           <FooterColumn title="Connect" links={[["Partner With Us", "/partnerships"], ["Contact", "/contact"], ["Submit an Opportunity", "/submit-an-opportunity"]]} />
-          <FooterColumn title="Legal" links={[["Legal Disclaimer", "#footer"], ["Privacy Policy", "#footer"], ["Terms of Use", "#footer"]]} />
+          <FooterColumn title="Legal" links={[["Legal Disclaimer", "#footer"], ["Privacy Policy", "/privacy-policy"], ["Terms of Use", "#footer"]]} />
         </div>
         <div className="footer__bottom">
           <div className="shell">© 2026 Crestmark Ventures. All rights reserved.</div>

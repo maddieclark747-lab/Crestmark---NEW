@@ -17,6 +17,7 @@ const footerRoute = (link: string) =>
     "Partner With Us": "/partnerships",
     "Contact": "/contact",
     "Submit an Opportunity": "/submit-an-opportunity",
+    "Privacy Policy": "/privacy-policy",
   })[link] ?? "#top";
 
 const footerColumns = [

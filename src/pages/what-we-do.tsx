@@ -207,6 +207,7 @@ function FooterColumn({ title, links }: { title: string; links: string[] }) {
     "Partner With Us": "/partnerships",
     "Contact": "/contact",
     "Submit an Opportunity": "/submit-an-opportunity",
+    "Privacy Policy": "/privacy-policy",
   };
   return (
     <div className="footer__column">
