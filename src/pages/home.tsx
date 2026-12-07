@@ -101,7 +101,7 @@ export default function HomePage() {
           <img className="hero-image" src={asset("f09a6.png")} alt="" />
           <div className="hero-shade" />
           <div className="hero-content">
-            <h1>Development and Real Estate Investment Across U.S. Markets</h1>
+            <h1>Land Development and Real Estate Investment Across North America Growth Markets</h1>
             <p>
               Crestmark Ventures brings together real estate developers and investors to identify,
               structure and execute development and investment opportunities.
