@@ -44,13 +44,14 @@
 - **Forms:** Contact and Opportunity forms connected to a real database (Supabase-style, insert-only, private) with genuine success/error states — do not fake success. Required checkboxes enforced on both.
 - Mobile changes via responsive CSS only — no markup or desktop-size edits.
 - **Legal Disclaimer (done):** all 12 user-supplied sections verbatim, matching legal design; clickable contact email; all footer Legal Disclaimer links point to `/legal-disclaimer`; build verified.
-- **Build-to-Rent photo swap (planned):** user uploaded a photo to replace the Build-to-Rent card image in the Home "Our Services" section — keep card text, link, sizing/crop, and glass styling unchanged; swap image only. Awaiting user switching to Build mode to implement.
+- **Build-to-Rent photo swap (done):** Home "Our Services" Build-to-Rent card now uses the user-uploaded image. Note: service images render through an image helper that prefixes the service asset folder — the new upload's display was adjusted for that path scheme; other cards untouched. Card text, link, sizing/crop, and glass styling unchanged. Build verified.
+- Image-swap lesson: verify the actual asset filename used by the target card before editing, and account for path-prefixing helpers; first edit attempt targeted the wrong filename and was corrected.
 
 ## Open questions & assumptions
 
 - User hasn't device-tested the hamburger menu; may want restyled panel or different breakpoint.
 - Social media links absent; user may supply profiles.
 - Opportunity form file uploads: filenames saved but files not transferred anywhere — awaiting confirmation on storage.
-- Remaining stubbed images (non-hero slots) may need user uploads; Build-to-Rent replacement image file placement to be confirmed at implementation.
-- User hasn't reviewed shared header, restored cards, expand/collapse, CTA fixes, responsive heading steps, CTA mobile stacking/margin fixes, the Our Services glass effect, or the Legal Disclaimer page; may request tweaks. New Projects CTA slim margins await confirmation.
+- Remaining stubbed images (non-hero slots) may need user uploads.
+- User hasn't reviewed shared header, restored cards, expand/collapse, CTA fixes, responsive heading steps, CTA mobile stacking/margin fixes, the Our Services glass effect, the Legal Disclaimer page, or the Build-to-Rent image swap; may request tweaks. New Projects CTA slim margins await confirmation.
 - Expanded-card copy sources: user's Figma prototype/screenshot; request further content rather than inventing.
