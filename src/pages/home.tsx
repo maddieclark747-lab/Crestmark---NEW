@@ -24,7 +24,7 @@ const services = [
   },
   {
     title: "Build-to-Rent",
-    image: "22b45.png",
+    image: "/images/BTR_Replacement_Photo.jpeg",
     copy: "We pursue purpose-built rental communities, with roles that may include land advancement, project development, capitalization and construction oversight.",
   },
   {
@@ -147,7 +147,11 @@ export default function HomePage() {
           <div className="service-track" ref={carousel}>
             {services.map((service) => (
               <article className="service-card" key={service.title}>
-                <img className="service-image" src={asset(service.image)} alt="" />
+                <img
+                  className="service-image"
+                  src={service.image.startsWith("/") ? service.image : asset(service.image)}
+                  alt=""
+                />
                 <div className="service-copy">
                   <h3>{service.title}</h3>
                   <p>{service.copy}</p>
