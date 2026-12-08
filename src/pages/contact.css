@@ -366,7 +366,7 @@
   } .page-contact .hero {
     height: 660px;
   } .page-contact .hero-content {
-    padding: 150px 32px 0;
+    padding: 150px 32px 64px;
   } .page-contact .contact-section {
     grid-template-columns: 1fr;
     margin-block: 80px;

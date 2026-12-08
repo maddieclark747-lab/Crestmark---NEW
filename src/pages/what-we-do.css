@@ -377,6 +377,8 @@
   } .page-what-we-do .hero {
     height: 650px;
     padding-inline: 28px;
+  } .page-what-we-do .hero__content {
+    padding-bottom: 64px;
   } .page-what-we-do .hero h1 {
     font-size: 48px;
     line-height: 50px;

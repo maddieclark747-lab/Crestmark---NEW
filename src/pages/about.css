@@ -352,6 +352,8 @@
     font-size: 14px;
   } .page-about .hero {
     height: 650px;
+  } .page-about .hero__content {
+    padding-bottom: 64px;
   } .page-about .hero h1 {
     font-size: 50px;
     line-height: 54px;
