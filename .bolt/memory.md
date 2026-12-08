@@ -21,7 +21,7 @@
 - Heroes use dark overlays + cover cropping with background-image pattern; preserve overlays when swapping image paths.
 - Shared header/footer design language: white header bar, uppercase Lato nav links with gold active state, gold "Submit an opportunity" pill button, dark navy footer with gold column headings and copyright bar with Legal Disclaimer / Privacy Policy / Terms of Use items.
 - **One shared `SiteHeader` component** on all pages (master = approved Projects page header). Active state from router; logo links home.
-- **Mobile hamburger:** below 820px nav collapses into a hamburger beside the logo; white dropdown panel with stacked links + gold button; animates to X; closes on navigation; accessible (aria-expanded, labels). Desktop nav unchanged above 820px. Small phones shrink bar to 68px.
+- **Mobile hamburger:** below 820px nav collapses into a hamburger beside the logo; white dropdown panel with stacked links + gold button; animates to X; closes on navigation; accessible (aria-expanded, labels). Desktop nav unchanged above 820px. Small phones shrink bar to 68px. Gold button side padding widened 14px → 24px (mobile only) per user feedback on tightness.
 - **Projects page cards:** recovered from commit `7252b322` (`src/pages/projects.css`) plus user screenshot. Collapsed: 16px padding/corners, 205px image height (8px corners, 180px mobile), 523px card height, dark location text, gray fact labels, original lift/shadow hover. Grid (3-col, 2/1 responsive) unchanged.
 - **Expandable project cards (done):** toggle collapsed ↔ expanded; smooth animation, "Show less", keyboard-accessible, all breakpoints. Old modal flow removed.
 - Shared `Button` component renders links — point CTA destinations via it without altering look.
@@ -38,18 +38,17 @@
 - Export nav anchor links rewritten to real routes; each page keeps its own footer design.
 - **Image recovery:** 26 of 29 original PNGs were LFS stubs; heroes restored via user uploads, JSX paths unchanged; ask before placing if a slot can't be confidently identified.
 - Locked pages (no modifications): Home, About, What We Do, Partnerships — user-approved exceptions only.
-- Desktop header styling must not change; hamburger breakpoint is 820px.
+- Desktop header styling must not change; hamburger breakpoint is 820px; mobile changes via responsive CSS only — no markup or desktop-size edits.
 - Link audit (done): all links fixed; `#confidentiality` anchor on Submit an Opportunity; catch-all works. Reverted Partnerships change — stays at original padding.
 - **CTA audit (done):** fixed six broken/misleading buttons; standardized email to `info@crestmarkventures.com`; contact form records consent checkbox. No styling changes.
 - **Forms:** Contact and Opportunity forms connected to a real database (Supabase-style, insert-only, private) with genuine success/error states — do not fake success. Required checkboxes enforced on both.
-- Mobile changes via responsive CSS only — no markup or desktop-size edits.
 - **Legal Disclaimer (done):** all 12 user-supplied sections verbatim, matching legal design; clickable contact email; all footer Legal Disclaimer links point to `/legal-disclaimer`; build verified.
-- **Build-to-Rent photo swap (done):** Home "Our Services" Build-to-Rent card now uses the user-uploaded image. Note: service images render through an image helper that prefixes the service asset folder — the new upload's display was adjusted for that path scheme; other cards untouched. Card text, link, sizing/crop, and glass styling unchanged. Build verified.
+- **Build-to-Rent photo swap (done):** Home "Our Services" Build-to-Rent card now uses the user-uploaded image; renders through an image helper that prefixes the service asset folder. Card text, link, sizing/crop, and glass styling unchanged. Build verified.
 - Image-swap lesson: verify the actual asset filename used by the target card before editing, and account for path-prefixing helpers; first edit attempt targeted the wrong filename and was corrected.
 
 ## Open questions & assumptions
 
-- User hasn't device-tested the hamburger menu; may want restyled panel or different breakpoint.
+- User hasn't device-tested the hamburger menu panel styling beyond the padding tweak; may want further restyling or a different breakpoint.
 - Social media links absent; user may supply profiles.
 - Opportunity form file uploads: filenames saved but files not transferred anywhere — awaiting confirmation on storage.
 - Remaining stubbed images (non-hero slots) may need user uploads.
