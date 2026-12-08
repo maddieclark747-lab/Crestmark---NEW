@@ -11,7 +11,7 @@
 ## Brand personality & voice
 
 - Professional investment/property brand: dark navy + gold accent theme, polished institutional tone.
-- Leadership bios, partnership/mandate content suggest B2B audience (investors, partners, landowners).
+- B2B audience (investors, partners, landowners).
 - Legal pages use numbered sections with verbatim supplied text — never paraphrase or invent legal wording.
 
 ## Visual design & UX direction
@@ -22,14 +22,14 @@
 - Shared header/footer design language: white header bar, uppercase Lato nav links with gold active state, gold "Submit an opportunity" pill button, dark navy footer with gold column headings and copyright bar with Legal Disclaimer / Privacy Policy / Terms of Use items.
 - **One shared `SiteHeader` component** on all pages (master = approved Projects page header). Active state from router; logo links home.
 - **Mobile hamburger:** below 820px nav collapses into a hamburger beside the logo; white dropdown panel with stacked links + gold button; animates to X; closes on navigation; accessible (aria-expanded, labels). Desktop nav unchanged above 820px. Small phones shrink bar to 68px. Gold button side padding widened 14px → 24px (mobile only).
-- **Projects page cards:** recovered from commit `7252b322` (`src/pages/projects.css`) plus user screenshot. Collapsed: 16px padding/corners, 205px image height (8px corners, 180px mobile), 523px card height, dark location text, gray fact labels, original lift/shadow hover. Grid (3-col, 2/1 responsive) unchanged.
+- **Projects page cards:** recovered from commit `7252b322` plus user screenshot. Collapsed: 16px padding/corners, 205px image height (8px corners, 180px mobile), 523px card height, dark location text, gray fact labels, original lift/shadow hover. Grid (3-col, 2/1 responsive) unchanged.
 - **Expandable project cards (done):** toggle collapsed ↔ expanded; smooth animation, "Show less", keyboard-accessible, all breakpoints. Old modal flow removed.
 - Shared `Button` component renders links — point CTA destinations via it without altering look.
 - **Responsive headings (done):** desktop sizes untouched; headings scale on phones; tablet step (~50px hero title) on Home, What We Do, Contact. Partnerships headings untouched (user-approved).
 - **"Have an Opportunity We Should Review?" bottom CTA (done):** light background, 112px vertical spacing. Mobile margins: Projects CTA uses slim 18px insets; other pages match each page's own shell margins. Desktop/tablet keep fixed 56px side margins. Mobile stacking site-wide: image always below text (Home's pattern is master).
 - **Our Services cards — glass effect (done):** frosted-glass text panels (translucent white, backdrop blur, subtle border, shadow); content/layout unchanged.
 - **Legal pages share one design language** (Privacy Policy, Terms of Use, Legal Disclaimer): identical fonts, sizes/weights, palette, content width, numbered section + bullet formatting, dividers.
-- **Mobile hero CTA spacing (done):** on all heroes at mobile widths, CTA group pushed ~40px further down (user asked 35–50px); headline/body untouched, buttons stay grouped and horizontally aligned, existing side margins and breathing room beneath second CTA kept. Scoped via hero classes so lower-page CTAs and desktop layouts are unaffected.
+- **Mobile hero CTA spacing (done, superseded):** original ~40px extra push of the CTA group was replaced by a guaranteed fixed minimum breathing room under the second CTA on every mobile hero (see Decisions).
 
 ## Decisions, constraints & rationale
 
@@ -46,13 +46,14 @@
 - **Legal Disclaimer (done):** all 12 user-supplied sections verbatim, matching legal design; clickable contact email; all footer Legal Disclaimer links point to `/legal-disclaimer`; build verified.
 - **Build-to-Rent photo swap (done):** Home "Our Services" Build-to-Rent card uses user-uploaded image via image helper prefixing the service asset folder; text, link, sizing/crop, glass styling unchanged. Build verified.
 - Image-swap lesson: verify the actual asset filename used by the target card before editing, and account for path-prefixing helpers.
+- **Mobile hero CTA breathing room (done):** every mobile hero now guarantees a fixed minimum of 64px beneath the last CTA button. Home (70px) and Partnerships (72px) already exceeded it and were left untouched; Projects, Contact, What We Do, About, and Submit an Opportunity gained the floor (Submit an Opportunity raised 48px → 64px). Headline/copy/button grouping and desktop layouts unchanged; build verified. The earlier ~40px push approach was replaced by this floor.
 
 ## Open questions & assumptions
 
 - Social media links absent; user may supply profiles.
 - Opportunity form file uploads: filenames saved but files not transferred anywhere — awaiting confirmation on storage.
 - Remaining stubbed images (non-hero slots) may need user uploads.
-- Mobile hero CTA spacing applied via responsive CSS only; user hasn't visually confirmed the ~40px shift — may want tuning within the 35–50px range or per-page adjustments.
+- The new 64px minimum CTA breathing room awaits user visual confirmation; may want tuning or per-page adjustments.
 - User hasn't device-tested the hamburger menu panel styling beyond the padding tweak; may want further restyling or a different breakpoint.
 - User hasn't reviewed shared header, restored cards, expand/collapse, CTA fixes, responsive heading steps, CTA mobile stacking/margin fixes, the Our Services glass effect, the Legal Disclaimer page, or the Build-to-Rent image swap; may request tweaks. New Projects CTA slim margins await confirmation.
 - Expanded-card copy sources: user's Figma prototype/screenshot; request further content rather than inventing.
