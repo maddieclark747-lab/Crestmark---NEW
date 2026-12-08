@@ -405,6 +405,8 @@
   } .page-about .hero__content > p {
     font-size: 17px;
     line-height: 26px;
+  } .page-about .hero .button-row {
+    margin-top: 40px;
   } .page-about .button-row {
     margin-top: 36px;
     align-items: stretch;

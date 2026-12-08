@@ -472,6 +472,7 @@
     font-size: 17px;
     line-height: 26px;
   } .page-partnerships .hero .button-row {
+    margin-top: 40px;
     align-items: stretch;
     flex-direction: column;
   } .page-partnerships .hero .action-button {

@@ -409,6 +409,7 @@
     line-height: 26px;
   } .page-contact .hero-actions {
     width: 100%;
+    margin-top: 40px;
     align-items: stretch;
     flex-direction: column;
     gap: 14px;

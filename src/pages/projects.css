@@ -646,6 +646,7 @@
 
   .page-projects .hero .button-row {
     width: 100%;
+    margin-top: 40px;
     align-items: stretch;
     flex-direction: column;
   }
