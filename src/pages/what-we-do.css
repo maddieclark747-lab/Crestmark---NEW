@@ -421,6 +421,7 @@
     background-position: 60% center;
   } .page-what-we-do .hero__content {
     gap: 36px;
+    padding-bottom: 64px;
   } .page-what-we-do .hero h1 {
     font-size: 39px;
     line-height: 42px;

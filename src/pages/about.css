@@ -397,6 +397,8 @@
     height: auto;
   } .page-about .hero {
     height: 610px;
+  } .page-about .hero__content {
+    padding-bottom: 64px;
   } .page-about .hero__image {
     object-position: 57% center;
   } .page-about .hero h1 {

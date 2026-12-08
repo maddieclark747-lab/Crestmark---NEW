@@ -400,7 +400,7 @@
     height: 640px;
   } .page-contact .hero-content {
     gap: 34px;
-    padding: 120px 22px 0;
+    padding: 120px 22px 64px;
   } .page-contact .hero h1 {
     font-size: 42px;
     line-height: 46px;

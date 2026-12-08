@@ -636,7 +636,7 @@
   }
 
   .page-projects .hero-content {
-    padding: 48px 32px 0;
+    padding: 48px 32px 64px;
   }
 
   .page-projects .hero h1 {
@@ -738,7 +738,7 @@
   }
 
   .page-projects .hero-content {
-    padding: 40px 24px 0;
+    padding: 40px 24px 64px;
   }
 
   .page-projects .hero h1 {
