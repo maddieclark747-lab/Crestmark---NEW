@@ -528,6 +528,8 @@
     align-items: stretch;
     flex-direction: column;
     gap: 12px;
+  } .page-submit-opportunity .hero-actions .pill {
+    width: 100%;
   } .page-submit-opportunity .page-content {
     width: calc(100% - 32px);
     margin-block: 64px;

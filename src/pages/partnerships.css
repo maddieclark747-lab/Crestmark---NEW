@@ -471,9 +471,11 @@
   } .page-partnerships .hero__content > div > p {
     font-size: 17px;
     line-height: 26px;
-  } .page-partnerships .button-row {
-    align-items: flex-start;
+  } .page-partnerships .hero .button-row {
+    align-items: stretch;
     flex-direction: column;
+  } .page-partnerships .hero .action-button {
+    width: 100%;
   } .page-partnerships .section {
     width: calc(100% - 40px);
   } .page-partnerships .partners {

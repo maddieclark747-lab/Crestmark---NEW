@@ -422,7 +422,11 @@
   } .page-home .hero-content > p {
     font-size: 17px;
     line-height: 26px;
-  } .page-home .button-row {
+  } .page-home .hero .button-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  } .page-home .hero .pill {
     width: 100%;
   } .page-home .pill {
     padding-inline: 20px;

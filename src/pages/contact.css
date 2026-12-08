@@ -408,9 +408,12 @@
     font-size: 17px;
     line-height: 26px;
   } .page-contact .hero-actions {
-    align-items: flex-start;
+    width: 100%;
+    align-items: stretch;
     flex-direction: column;
     gap: 14px;
+  } .page-contact .hero-actions .pill {
+    width: 100%;
   } .page-contact .pill {
     font-size: 12px;
     letter-spacing: 2.2px;

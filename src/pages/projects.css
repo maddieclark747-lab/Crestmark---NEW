@@ -741,8 +741,14 @@
     line-height: 26px;
   }
 
-  .page-projects .button-row {
+  .page-projects .hero .button-row {
+    align-items: stretch;
+    flex-direction: column;
     gap: 12px;
+  }
+
+  .page-projects .hero .pill {
+    width: 100%;
   }
 
   .page-projects .pill {
