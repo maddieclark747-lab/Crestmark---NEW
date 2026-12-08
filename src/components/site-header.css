@@ -167,7 +167,7 @@
     text-align: left;
   }
 
-  .site-nav__cta {
+  .site-nav__links > a.site-nav__cta {
     align-self: center;
     margin-top: 12px;
     min-height: 40px;
