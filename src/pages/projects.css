@@ -644,6 +644,16 @@
     line-height: 52px;
   }
 
+  .page-projects .hero .button-row {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-projects .hero .pill {
+    width: 100%;
+  }
+
   .page-projects .overview {
     padding: 80px 0;
   }
