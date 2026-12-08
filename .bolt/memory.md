@@ -29,7 +29,7 @@
 - **"Have an Opportunity We Should Review?" bottom CTA (done):** light background, 112px vertical spacing. Mobile margins: Projects CTA uses slim 18px insets; other pages match each page's own shell margins. Desktop/tablet keep fixed 56px side margins. Mobile stacking site-wide: image always below text (Home's pattern is master).
 - **Our Services cards — glass effect (done):** frosted-glass text panels (translucent white, backdrop blur, subtle border, shadow); content/layout unchanged.
 - **Legal pages share one design language** (Privacy Policy, Terms of Use, Legal Disclaimer): identical fonts, sizes/weights, palette, content width, numbered section + bullet formatting, dividers.
-- **Mobile hero CTA spacing (done, superseded):** original ~40px extra push of the CTA group was replaced by a guaranteed fixed minimum breathing room under the second CTA on every mobile hero (see Decisions).
+- **Mobile hero CTA spacing (done, fully standardized):** exactly 64px guaranteed space beneath the last CTA button on every hero, on all seven hero pages, at every mobile breakpoint (including the wider mobile/tablet range). Desktop layouts and headline positioning untouched.
 
 ## Decisions, constraints & rationale
 
@@ -46,14 +46,14 @@
 - **Legal Disclaimer (done):** all 12 user-supplied sections verbatim, matching legal design; clickable contact email; all footer Legal Disclaimer links point to `/legal-disclaimer`; build verified.
 - **Build-to-Rent photo swap (done):** Home "Our Services" Build-to-Rent card uses user-uploaded image via image helper prefixing the service asset folder; text, link, sizing/crop, glass styling unchanged. Build verified.
 - Image-swap lesson: verify the actual asset filename used by the target card before editing, and account for path-prefixing helpers.
-- **Mobile hero CTA breathing room (done):** every mobile hero now guarantees a fixed minimum of 64px beneath the last CTA button. Home (70px) and Partnerships (72px) already exceeded it and were left untouched; Projects, Contact, What We Do, About, and Submit an Opportunity gained the floor (Submit an Opportunity raised 48px → 64px). Headline/copy/button grouping and desktop layouts unchanged; build verified. The earlier ~40px push approach was replaced by this floor.
+- **Hero CTA spacing standardization (done):** 64px fixed minimum below the last CTA was first applied to the small-phone range only; user then requested full consistency across all mobile screens. The wider-mobile (tablet-range) breakpoints on Home, Contact, What We Do, About, and Partnerships were updated from legacy values to exactly 64px. Submit an Opportunity and Projects were already correct. All seven pages now use exactly 64px at every mobile breakpoint; the old ~40px push and per-page floor exceptions are gone. Build verified.
 
 ## Open questions & assumptions
 
 - Social media links absent; user may supply profiles.
 - Opportunity form file uploads: filenames saved but files not transferred anywhere — awaiting confirmation on storage.
 - Remaining stubbed images (non-hero slots) may need user uploads.
-- The new 64px minimum CTA breathing room awaits user visual confirmation; may want tuning or per-page adjustments.
+- The 64px standardized hero CTA spacing awaits user visual confirmation; may want tuning or per-page adjustments.
 - User hasn't device-tested the hamburger menu panel styling beyond the padding tweak; may want further restyling or a different breakpoint.
 - User hasn't reviewed shared header, restored cards, expand/collapse, CTA fixes, responsive heading steps, CTA mobile stacking/margin fixes, the Our Services glass effect, the Legal Disclaimer page, or the Build-to-Rent image swap; may request tweaks. New Projects CTA slim margins await confirmation.
 - Expanded-card copy sources: user's Figma prototype/screenshot; request further content rather than inventing.
