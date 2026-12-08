@@ -21,7 +21,7 @@
 - Heroes use dark overlays + cover cropping with background-image pattern; preserve overlays when swapping image paths.
 - Shared header/footer design language: white header bar, uppercase Lato nav links with gold active state, gold "Submit an opportunity" pill button, dark navy footer with gold column headings and copyright bar with Legal Disclaimer / Privacy Policy / Terms of Use items.
 - **One shared `SiteHeader` component** on all pages (master = approved Projects page header). Active state from router; logo links home.
-- **Mobile hamburger:** below 820px nav collapses into a hamburger beside the logo; white dropdown panel with stacked links + gold button; animates to X; closes on navigation; accessible (aria-expanded, labels). Desktop nav unchanged above 820px. Small phones shrink bar to 68px. Gold button side padding widened 14px → 24px (mobile only) per user feedback on tightness.
+- **Mobile hamburger:** below 820px nav collapses into a hamburger beside the logo; white dropdown panel with stacked links + gold button; animates to X; closes on navigation; accessible (aria-expanded, labels). Desktop nav unchanged above 820px. Small phones shrink bar to 68px. Gold button side padding widened 14px → 24px (mobile only).
 - **Projects page cards:** recovered from commit `7252b322` (`src/pages/projects.css`) plus user screenshot. Collapsed: 16px padding/corners, 205px image height (8px corners, 180px mobile), 523px card height, dark location text, gray fact labels, original lift/shadow hover. Grid (3-col, 2/1 responsive) unchanged.
 - **Expandable project cards (done):** toggle collapsed ↔ expanded; smooth animation, "Show less", keyboard-accessible, all breakpoints. Old modal flow removed.
 - Shared `Button` component renders links — point CTA destinations via it without altering look.
@@ -29,6 +29,7 @@
 - **"Have an Opportunity We Should Review?" bottom CTA (done):** light background, 112px vertical spacing. Mobile margins: Projects CTA uses slim 18px insets; other pages match each page's own shell margins. Desktop/tablet keep fixed 56px side margins. Mobile stacking site-wide: image always below text (Home's pattern is master).
 - **Our Services cards — glass effect (done):** frosted-glass text panels (translucent white, backdrop blur, subtle border, shadow); content/layout unchanged.
 - **Legal pages share one design language** (Privacy Policy, Terms of Use, Legal Disclaimer): identical fonts, sizes/weights, palette, content width, numbered section + bullet formatting, dividers.
+- **Mobile hero CTA spacing (done):** on all heroes at mobile widths, CTA group pushed ~40px further down (user asked 35–50px); headline/body untouched, buttons stay grouped and horizontally aligned, existing side margins and breathing room beneath second CTA kept. Scoped via hero classes so lower-page CTAs and desktop layouts are unaffected.
 
 ## Decisions, constraints & rationale
 
@@ -43,14 +44,15 @@
 - **CTA audit (done):** fixed six broken/misleading buttons; standardized email to `info@crestmarkventures.com`; contact form records consent checkbox. No styling changes.
 - **Forms:** Contact and Opportunity forms connected to a real database (Supabase-style, insert-only, private) with genuine success/error states — do not fake success. Required checkboxes enforced on both.
 - **Legal Disclaimer (done):** all 12 user-supplied sections verbatim, matching legal design; clickable contact email; all footer Legal Disclaimer links point to `/legal-disclaimer`; build verified.
-- **Build-to-Rent photo swap (done):** Home "Our Services" Build-to-Rent card now uses the user-uploaded image; renders through an image helper that prefixes the service asset folder. Card text, link, sizing/crop, and glass styling unchanged. Build verified.
-- Image-swap lesson: verify the actual asset filename used by the target card before editing, and account for path-prefixing helpers; first edit attempt targeted the wrong filename and was corrected.
+- **Build-to-Rent photo swap (done):** Home "Our Services" Build-to-Rent card uses user-uploaded image via image helper prefixing the service asset folder; text, link, sizing/crop, glass styling unchanged. Build verified.
+- Image-swap lesson: verify the actual asset filename used by the target card before editing, and account for path-prefixing helpers.
 
 ## Open questions & assumptions
 
-- User hasn't device-tested the hamburger menu panel styling beyond the padding tweak; may want further restyling or a different breakpoint.
 - Social media links absent; user may supply profiles.
 - Opportunity form file uploads: filenames saved but files not transferred anywhere — awaiting confirmation on storage.
 - Remaining stubbed images (non-hero slots) may need user uploads.
+- Mobile hero CTA spacing applied via responsive CSS only; user hasn't visually confirmed the ~40px shift — may want tuning within the 35–50px range or per-page adjustments.
+- User hasn't device-tested the hamburger menu panel styling beyond the padding tweak; may want further restyling or a different breakpoint.
 - User hasn't reviewed shared header, restored cards, expand/collapse, CTA fixes, responsive heading steps, CTA mobile stacking/margin fixes, the Our Services glass effect, the Legal Disclaimer page, or the Build-to-Rent image swap; may request tweaks. New Projects CTA slim margins await confirmation.
 - Expanded-card copy sources: user's Figma prototype/screenshot; request further content rather than inventing.
