@@ -513,10 +513,20 @@
   } .page-submit-opportunity .hero {
     height: 620px;
   } .page-submit-opportunity .hero-image {
-    object-position: 58% center;
+    object-position: center center;
   } .page-submit-opportunity .hero-content {
-    padding: 112px 20px 64px;
+    position: static;
+    padding: 112px 20px 0;
     gap: 36px;
+  } .page-submit-opportunity .hero-content > div:first-child {
+    position: relative;
+    z-index: 1;
+  } .page-submit-opportunity .hero-actions {
+    position: absolute;
+    right: 20px;
+    bottom: 60px;
+    left: 20px;
+    z-index: 1;
   } .page-submit-opportunity .hero h1 {
     font-size: 42px;
     line-height: 44px;
@@ -524,8 +534,8 @@
     font-size: 17px;
     line-height: 26px;
   } .page-submit-opportunity .hero-actions {
-    width: 100%;
-    margin-top: 40px;
+    width: auto;
+    margin-top: 0;
     align-items: stretch;
     flex-direction: column;
     gap: 12px;
