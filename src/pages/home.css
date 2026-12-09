@@ -22,7 +22,7 @@
   --edge: #a89576;
 } .page-home .site-shell {
   min-height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
   background: #f8f8f8;
 } .page-home .nav {
   position: relative;

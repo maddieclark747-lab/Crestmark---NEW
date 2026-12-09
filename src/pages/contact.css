@@ -28,7 +28,7 @@
   }
 } .page-contact .page {
   min-height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
 } .page-contact .site-header {
   align-items: center;
   background: #fff;

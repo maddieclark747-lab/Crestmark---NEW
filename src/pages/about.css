@@ -18,7 +18,7 @@
   }
 } .page-about .page {
   min-height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
 } .page-about .shell {
   width: min(100% - 110px, 1330px);
   margin-inline: auto;

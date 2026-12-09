@@ -19,7 +19,7 @@
   }
 } .page-partnerships .site-shell {
   min-height: 100vh;
-  overflow: hidden;
+  overflow: clip;
 } .page-partnerships .site-header {
   position: relative;
   z-index: 20;

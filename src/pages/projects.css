@@ -6,7 +6,7 @@
   --muted: #525c66;
   --edge: #a89576;
   min-width: 320px;
-  overflow: hidden;
+  overflow: clip;
   background: #f8f8f8;
   color: var(--ink);
   font-family: "Inter:Regular", Arial, sans-serif;

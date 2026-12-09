@@ -20,7 +20,7 @@
   }
 } .page-submit-opportunity .site-shell {
   min-height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
 } .page-submit-opportunity .nav-bar {
   height: 76px;
   padding: 0 3.9vw;

@@ -20,7 +20,7 @@
 } .page-what-we-do .site-shell {
   min-width: 320px;
   min-height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
 } .page-what-we-do .sr-only {
   position: absolute;
   width: 1px;
